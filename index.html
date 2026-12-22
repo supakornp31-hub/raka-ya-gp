@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>เช็คราคายาและ GP</title>
-<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP เลือกปัดราคาในแอปเป็นบาทเต็ม ลงท้าย 9 หรือทีละ 5 ได้ ป้ายประเภทยา ยาอันตรายและยาควบคุมพิเศษแสดงว่าขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE หรือสร้างรูปใบเสร็จตามราคาช่องทางที่เลือก พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
+<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP เลือกปัดราคาในแอปเป็นบาทเต็ม ลงท้าย 9 หรือทีละ 5 ได้ ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -186,6 +186,22 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .tot .lmc { color: color-mix(in srgb, var(--lm) 80%, #000000); } .tot .spc { color: color-mix(in srgb, var(--sp) 80%, #000000); }
 .sh-act { display: flex; gap: 8px; }
 .sh-act button { flex: 1; min-height: 52px; border-radius: 16px; font: 700 16px var(--font); }
+.calcb { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-height: 56px; padding: 6px 14px; border-radius: 18px; font: 700 15px/1.15 var(--font); color: var(--ink); text-align: left; }
+.calcb svg { width: 26px; height: 26px; flex: none; }
+.calcb small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.calcb:active { opacity: .7; }
+.fld { display: grid; gap: 4px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.fld small { font-weight: 400; }
+.fld input { height: 52px; width: 100%; font: 700 20px var(--font); padding: 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; color: var(--ink); }
+.fl2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.cbig { border-radius: 18px; padding: 14px 16px; color: #ffffff; background: linear-gradient(180deg, var(--p), color-mix(in srgb, var(--p) 86%, #000000)); }
+.cbig span { font-size: 13px; font-weight: 700; } .cbig b { display: block; font: 700 40px/1.1 var(--font); }
+.cbig small { display: block; font-size: 13px; opacity: .9; }
+.copts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.copts div { border: 1px solid var(--rule); border-radius: 14px; padding: 8px 10px; background: #ffffff; }
+.copts span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; } .copts b { font-size: 20px; }
+.copts .on { outline: 2px solid var(--ink); }
+#c-out table { margin: 10px 0 0; }
 .rc-body { gap: 12px; padding-block: 8px; }
 .rch { display: flex; gap: 2px; padding: 3px; border-radius: 16px; background: rgba(13, 42, 34, .06); border: 1px solid var(--rule); }
 .rch label { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 13px; font: 700 15px var(--font); }
@@ -224,6 +240,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
       <label><input type="radio" name="round" value="5">ทีละ 5</label>
     </div>
   </div>
+  <button id="calcbtn" type="button" class="calcb glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"></path></svg><span>คำนวณราคาเอง<small>กรอกตัวเลขได้เลย ไม่ต้องค้นหายา</small></span></button>
   <label class="tele glass"><input id="tele" type="checkbox"><span>ร้านเปิด Telepharmacy แล้ว<small>โชว์ราคาแอปของยาอันตรายและยาบรรจุเสร็จ</small></span></label>
 </div></header>
 <div class="bar"><div class="wrap"><div class="panel glass">
@@ -287,6 +304,29 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
       <img id="rc-img" alt="ภาพใบเสร็จ">
     </div>
     <div class="tot"><div class="sh-act"><button id="rc-share" type="button" class="primary">แชร์ / บันทึกรูป</button></div><p class="note rc-tip">ถ้าปุ่มใช้ไม่ได้ กดค้างที่รูปแล้วเลือกบันทึกรูป</p></div>
+  </div>
+</div>
+<div id="calc" class="dlg" role="dialog" aria-modal="true" aria-labelledby="calc-h" hidden>
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="calc-h" tabindex="-1">คำนวณราคาเอง</h2><button type="button" class="x" data-close aria-label="ปิดเครื่องคำนวณ">×</button></div>
+    <div class="sh-body rc-body cf">
+      <div class="rch" role="radiogroup" aria-label="แพลตฟอร์ม">
+        <label class="lmc"><input type="radio" name="cpf" value="lm" checked>LINE MAN</label>
+        <label class="spc"><input type="radio" name="cpf" value="sp">Shopee</label>
+        <label><input type="radio" name="cpf" value="own">กำหนดเอง</label>
+      </div>
+      <div class="rch" role="radiogroup" aria-label="ประเภทการคำนวณ">
+        <label><input type="radio" name="cmode" value="want" checked>อยากได้รับเท่านี้</label>
+        <label><input type="radio" name="cmode" value="sell">ขายราคานี้</label>
+      </div>
+      <label class="fld"><span id="c-amt-l">อยากได้รับเงินจริง (บาท)</span><input id="c-amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="เช่น 100"></label>
+      <div class="fl2">
+        <label class="fld"><span>ค่า GP (%)</span><input id="c-gp" type="number" inputmode="decimal" min="0" max="90" step="0.1"></label>
+        <label class="fld"><span>ทุน (บาท) <small>ไม่บังคับ</small></span><input id="c-cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="ใส่เพื่อดูกำไร"></label>
+      </div>
+      <div id="c-out" aria-live="polite"></div>
+    </div>
+    <div class="tot"><div class="sh-act"><button id="c-reset" type="button" class="ghost warn">เริ่มใหม่</button></div></div>
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -642,6 +682,39 @@ $('rc-share').addEventListener('click', async () => {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); toast('บันทึกรูปแล้ว ถ้าไม่ขึ้น กดค้างที่รูปเพื่อบันทึก'); }
   catch (e) { toast('กดค้างที่รูปแล้วเลือกบันทึกรูป'); }
 });
+
+// เครื่องคำนวณราคาเอง: ไม่ต้องค้นหายา เลือกแพลตฟอร์ม/GP แล้วคิดได้ 2 ทาง
+// want = อยากได้รับเงินจริงเท่านี้ ต้องตั้งราคาในแอปเท่าไหร่ (ใช้ gpCalc เดียวกับการ์ด รับประกันได้รับไม่น้อยกว่าที่ตั้งใจ)
+// sell = ตั้งราคาในแอปเท่านี้ โดนหัก GP เท่าไหร่ ได้รับเท่าไหร่
+let cpf = 'lm', cmode = 'want', ownGp = '';
+const cCol = () => cpf === 'sp' ? 'var(--sp)' : cpf === 'lm' ? 'var(--lm)' : 'var(--ink)';
+function calcSync() { $('c-gp').value = cpf === 'own' ? ownGp : rate[cpf]; }
+function calcRender() {
+  const amt = parseFloat($('c-amt').value), gp = parseFloat($('c-gp').value), cost = parseFloat($('c-cost').value);
+  $('c-amt-l').textContent = cmode === 'want' ? 'อยากได้รับเงินจริง (บาท)' : 'ราคาขายในแอป (บาท)';
+  const out = $('c-out');
+  if (!(amt > 0)) { out.innerHTML = '<p class="note">กรอกตัวเลขด้านบน ผลจะขึ้นทันที</p>'; return; }
+  if (!(gp >= 0 && gp <= 90)) { out.innerHTML = '<p class="note">ใส่ค่า GP ระหว่าง 0 ถึง 90%</p>'; return; }
+  const g = gp / 100, name = { lm: 'LINE MAN', sp: 'Shopee', own: 'แอป' }[cpf];
+  const gain = v => cost > 0 ? `<tr><th scope="row">กำไรจากทุน ฿${baht(cost)}</th><td class="${v - cost < 0 ? 'neg' : ''}">${v - cost < 0 ? 'ขาดทุน ' : ''}฿${baht(Math.abs(v - cost))} (${((v - cost) / v * 100).toFixed(1)}%)</td></tr>` : '';
+  if (cmode === 'want') {
+    const r = gpCalc(amt, g, round), opt = { int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' };
+    out.innerHTML = `<div class="cbig" style="--p:${cCol()}"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} หลังหัก GP ${gp}%</small></div>
+      <div class="copts">${['int', '9', '5'].map(m => `<div class="${m === round ? 'on' : ''}"><span>${opt[m]}</span><b>฿${short(gpCalc(amt, g, m).app)}</b></div>`).join('')}</div>
+      <table><tbody><tr><th scope="row">หัก GP ${gp}%</th><td>฿${baht(r.fee)}</td></tr><tr><th scope="row">ได้รับจริง</th><td>฿${baht(r.net)}</td></tr>${gain(r.net)}</tbody></table>`;
+  } else {
+    const fee = amt * g, net = amt - fee;
+    out.innerHTML = `<div class="cbig" style="--p:${cCol()}"><span>ได้รับจริงจาก ${name}</span><b>฿${baht(net)}</b><small>ขาย ฿${baht(amt)} โดนหัก GP ${gp}% = ฿${baht(fee)}</small></div>
+      <table><tbody><tr><th scope="row">ราคาขาย</th><td>฿${baht(amt)}</td></tr><tr><th scope="row">หัก GP ${gp}%</th><td>฿${baht(fee)}</td></tr><tr><th scope="row">ได้รับจริง</th><td>฿${baht(net)}</td></tr>${gain(net)}</tbody></table>`;
+  }
+}
+$('calcbtn').addEventListener('click', () => { openD($('calc')); calcSync(); calcRender(); });
+for (const r of document.querySelectorAll('input[name="cpf"]')) r.addEventListener('change', () => { cpf = r.value; calcSync(); calcRender(); if (cpf === 'own') $('c-gp').focus(); });
+for (const r of document.querySelectorAll('input[name="cmode"]')) r.addEventListener('change', () => { cmode = r.value; calcRender(); });
+// แก้ GP ในเครื่องคำนวณ = ใช้เฉพาะที่นี่ ไม่เปลี่ยนค่า GP หลักของการ์ด
+$('c-gp').addEventListener('input', () => { if (cpf === 'own') ownGp = $('c-gp').value; calcRender(); });
+for (const id of ['c-amt', 'c-cost']) $(id).addEventListener('input', calcRender);
+$('c-reset').addEventListener('click', () => { $('c-amt').value = ''; $('c-cost').value = ''; ownGp = ''; calcSync(); calcRender(); $('c-amt').focus(); });
 let armT;
 function clearArm() { clearTimeout(armT); const b = $('cart-clear'); delete b.dataset.arm; b.textContent = 'ล้างตะกร้า'; }
 $('cartbtn').addEventListener('click', () => { openD($('cart')); renderCart(); $('cart-h').focus(); });
