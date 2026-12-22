@@ -923,6 +923,40 @@ Promise.all([
   hay = items.map(hayOf); lowCount(); render(); renderCart();
 }).catch(e => { $('count').textContent = 'โหลดข้อมูลราคาไม่สำเร็จ (' + e.message + ') ลองโหลดหน้านี้ใหม่'; });
 </script>
-<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+<script>
+// อัปเดตตัวเอง: เช็ค version.json ตอนเปิดแอป ตอนกลับเข้าแอป และทุก 15 นาที ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่
+// ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
+(() => {
+  const APP_V = '20261222050500';
+  if (!('serviceWorker' in navigator)) return;
+  let reg = null, pending = false, reloading = false;
+  const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
+  const go = () => {
+    if (reloading) return;
+    if (busy()) { pending = true; return; }
+    reloading = true;
+    const t = document.getElementById('toast'); if (t) t.textContent = 'มีเวอร์ชันใหม่ กำลังอัปเดต…';
+    setTimeout(() => location.reload(), 600);
+  };
+  const check = async () => {
+    if (document.hidden || !navigator.onLine) return;
+    try {
+      const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+      const { v } = await r.json();
+      if (v && v !== APP_V) { if (reg) await reg.update().catch(() => {}); go(); }
+    } catch (e) {}
+  };
+  addEventListener('load', async () => {
+    try { reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) {}
+    check();
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
+  addEventListener('online', check);
+  setInterval(check, 15 * 60 * 1000);
+  // ปิดหน้าต่าง/เลิกพิมพ์แล้ว ค่อยรีเฟรชที่ค้างไว้
+  document.addEventListener('click', () => { if (pending) setTimeout(() => { if (!busy()) { pending = false; go(); } }, 400); }, true);
+  document.addEventListener('focusout', () => { if (pending) setTimeout(() => { if (!busy()) { pending = false; go(); } }, 400); });
+})();
+</script>
 </body>
 </html>
