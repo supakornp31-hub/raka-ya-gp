@@ -1065,8 +1065,8 @@ function bahtText(n) {
 }
 console.assert(bahtText(500) === 'ห้าร้อยบาทถ้วน' && bahtText(21.5) === 'ยี่สิบเอ็ดบาทห้าสิบสตางค์' && bahtText(101) === 'หนึ่งร้อยเอ็ดบาทถ้วน' && bahtText(1000001) === 'หนึ่งล้านเอ็ดบาทถ้วน' && bahtText(11) === 'สิบเอ็ดบาทถ้วน' && bahtText(1250000.01) === 'หนึ่งล้านสองแสนห้าหมื่นบาทหนึ่งสตางค์', 'bahtText');
 
-const SHOP_DEF = { name: SHOP.th, ph: 'ภก.ศุภกร พรมโนนศรี', tax: '1589900106761', addr: '277/19 ถ.กลางเมือง ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000', tel: '080-625-4666' };
-const shop = (() => { const v = objOf(load('shopInfo', {})), o = {}; for (const k in SHOP_DEF) o[k] = typeof v[k] === 'string' && v[k].trim() ? v[k] : SHOP_DEF[k]; return o; })();
+const SHOP_DEF = { name: SHOP.th, ph: 'ภญ.ฉัตรพร กุลประดิษฐ์', tax: '1589900106761', addr: '277/19 ถ.กลางเมือง ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000', tel: '080-625-4666' };
+const shop = (() => { const v = objOf(load('shopInfo', {})), o = {}; if (v.ph === 'ภก.ศุภกร พรมโนนศรี') delete v.ph; for (const k in SHOP_DEF) o[k] = typeof v[k] === 'string' && v[k].trim() ? v[k] : SHOP_DEF[k]; return o; })();
 const docSeq = Object.assign({ QT: 0, RC: 0 }, objOf(load('docSeq', {})));
 let dt = 'QT', dch = 'shop', docPages = [], docState = null;
 const DOCT = { QT: { th: 'ใบเสนอราคา', en: 'QUOTATION' }, RC: { th: 'ใบเสร็จรับเงิน', en: 'RECEIPT' } };
@@ -1323,7 +1323,7 @@ Promise.all([
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222053035';
+  const APP_V = '20261222053157';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
