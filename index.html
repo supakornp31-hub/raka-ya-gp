@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>เช็คราคายาและ GP</title>
-<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
+<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก ยืนยันการขายเก็บประวัติและดาวน์โหลดย้อนหลัง หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -193,7 +193,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .minp i { font-style: normal; display: flex; align-items: center; gap: 4px; color: var(--muted); }
 .minp input { width: 60px; height: 44px; font: 700 16px var(--font); padding: 0 8px; border: 1px solid var(--rule); border-radius: 14px; background: rgba(255, 255, 255, .9); color: var(--ink); text-align: right; }
 .quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; flex: 1 1 100%; }
-.calcb.sellb { background: var(--ink); color: #ffffff; } .sellb small { color: rgba(255, 255, 255, .78); }
+.calcb.sellb { background: var(--ink); color: #ffffff; } .calcb.sellb small { color: rgba(255, 255, 255, .82); }
 .calcb { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-height: 56px; padding: 6px 14px; border-radius: 18px; font: 700 15px/1.15 var(--font); color: var(--ink); text-align: left; }
 .calcb svg { width: 26px; height: 26px; flex: none; }
 .calcb small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
@@ -202,6 +202,29 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .fld small { font-weight: 400; }
 .fld input { height: 52px; width: 100%; font: 700 20px var(--font); padding: 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; color: var(--ink); }
 .fl2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.okb { width: 100%; min-height: 56px; border: 0; border-radius: 16px; background: #0b7a3b; color: #ffffff; font: 700 18px var(--font); }
+.okb.done, .okb:disabled { background: #e3f1e8; color: #0b5d2e; }
+.rch input:disabled + * , .rch label:has(input:disabled) { opacity: .55; }
+.rch label:has(input:checked:disabled) { opacity: 1; }
+.histb { grid-column: 1 / -1; min-height: 48px; }
+.hsum { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.hsum div { border: 1px solid var(--rule); border-radius: 14px; padding: 8px 10px; background: #ffffff; }
+.hsum span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; } .hsum b { font-size: 19px; }
+.hch { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.hday { margin: 14px 0 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.hbill { border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; margin-bottom: 6px; }
+.hbill summary { list-style: none; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 10px 12px; min-height: 52px; cursor: pointer; }
+.hbill summary::-webkit-details-marker { display: none; }
+.hbill .pill { font-size: 12px; font-weight: 700; color: #ffffff; padding: 3px 9px; border-radius: 99px; background: var(--ink); }
+.hbill .pill.lm { background: var(--lm); } .hbill .pill.sp { background: var(--sp); }
+.hbill .no { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hbill .no b { color: var(--ink); font-size: 15px; }
+.hbill .amt { font-weight: 700; font-size: 17px; }
+.hbill .bd { padding: 0 12px 12px; }
+.hbill .bd table { font-size: 14px; margin: 0 0 8px; }
+.hbill .bd .row { display: flex; gap: 8px; }
+.hbill .bd button { flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--rule); background: #ffffff; font: 700 14px var(--font); color: var(--ink); }
+.hbill .bd button.del { color: var(--crit); flex: 0 0 auto; padding: 0 14px; }
 .clr { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; color: var(--crit); font: 700 15px var(--font); }
 .cbot { border-top: 1px solid var(--rule); }
 .cbot:empty { display: none; }
@@ -253,6 +276,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
   <div class="quick">
   <button id="sellbtn" type="button" class="calcb glass sellb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span>ขาย / ใบเสร็จ<small id="sellsub">เปิดตะกร้าขาย</small></span></button>
   <button id="calcbtn" type="button" class="calcb glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"></path></svg><span>คำนวณราคา<small>กรอกตัวเลขเอง</small></span></button>
+  <button id="histbtn" type="button" class="calcb glass histb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path><path d="M3 3v5h5M12 7v5l3 2"></path></svg><span>ประวัติการขาย<small id="histsub">ยังไม่มีบิล</small></span></button>
   </div>
   <label class="tele glass minp"><span>เตือนกำไรต่ำกว่า<small>ไฮไลต์การ์ดและกรองได้</small></span><i><input id="minp" type="number" min="0" max="90" step="1" inputmode="decimal" aria-label="เกณฑ์กำไรต่ำ เปอร์เซ็นต์">%</i></label>
   <label class="tele glass"><input id="tele" type="checkbox"><span>ร้านเปิด Telepharmacy แล้ว<small>โชว์ราคาแอปของยาอันตรายและยาบรรจุเสร็จ</small></span></label>
@@ -319,7 +343,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
       <p id="rc-note" class="note"></p>
       <img id="rc-img" alt="ภาพใบเสร็จ">
     </div>
-    <div class="tot"><div class="sh-act"><button id="rc-share" type="button" class="primary">แชร์ / บันทึกรูป</button></div><p class="note rc-tip">ถ้าปุ่มใช้ไม่ได้ กดค้างที่รูปแล้วเลือกบันทึกรูป</p></div>
+    <div class="tot"><button id="rc-ok" type="button" class="okb">ยืนยันการขาย</button><div class="sh-act"><button id="rc-share" type="button" class="ghost">แชร์ / บันทึกรูป</button></div><p class="note rc-tip">ถ้าปุ่มใช้ไม่ได้ กดค้างที่รูปแล้วเลือกบันทึกรูป</p></div>
   </div>
 </div>
 <div id="calc" class="dlg" role="dialog" aria-modal="true" aria-labelledby="calc-h" hidden>
@@ -365,6 +389,23 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
       <div class="xscroll"><table id="x-prev"></table></div>
     </div>
     <div class="tot"><div class="sh-act"><button id="x-copy" type="button" class="primary">คัดลอกไป Excel</button><button id="x-csv" type="button" class="ghost">บันทึกไฟล์ CSV</button></div></div>
+  </div>
+</div>
+<div id="hist" class="dlg" role="dialog" aria-modal="true" aria-labelledby="hist-h" hidden>
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="hist-h" tabindex="-1">ประวัติการขาย</h2><button type="button" class="x" data-close aria-label="ปิดประวัติการขาย">×</button></div>
+    <div class="sh-body rc-body">
+      <div class="rch rch4" role="radiogroup" aria-label="ช่วงเวลา">
+        <label><input type="radio" name="hr" value="today" checked>วันนี้</label>
+        <label><input type="radio" name="hr" value="7">7 วัน</label>
+        <label><input type="radio" name="hr" value="month">เดือนนี้</label>
+        <label><input type="radio" name="hr" value="all">ทั้งหมด</label>
+      </div>
+      <div id="h-sum"></div>
+      <div id="h-list"></div>
+      <p class="note">ประวัติเก็บไว้ในเครื่องนี้เท่านั้น ถ้าลบแอปหรือล้างข้อมูล Safari ประวัติจะหาย ควรดาวน์โหลดเก็บไว้เป็นระยะ</p>
+    </div>
+    <div class="tot"><div class="sh-act"><button id="h-csv" type="button" class="primary">ดาวน์โหลด CSV</button><button id="h-copy" type="button" class="ghost">คัดลอกไป Excel</button></div></div>
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -557,8 +598,10 @@ function closeD() {
   if (!stack.length) { document.documentElement.style.overflow = ''; document.documentElement.classList.remove('sheet-open'); }
   if (top.back && top.back.isConnected) top.back.focus();
 }
+// ปิดใบเสร็จหลังยืนยันขาย: ปิดตะกร้า (ที่ว่างแล้ว) ด้านล่างไปด้วย กลับหน้าหลักทันที
+const closeAfterSale = () => { if ($('rcpt').hidden && !$('cart').hidden && !cartLines().length) closeD(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && stack.length) { e.preventDefault(); closeD(); } });
-for (const d of document.querySelectorAll('.dlg')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeD(); });
+for (const d of document.querySelectorAll('.dlg')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) { closeD(); if (d.id === 'rcpt') closeAfterSale(); } });
 
 // ตะกร้า
 const saveCart = () => save('cart', cart);
@@ -612,6 +655,83 @@ function summaryText() {
   return out.join('\n');
 }
 
+
+// ประวัติการขาย: เก็บใน localStorage ของเครื่อง (แต่ละบิล: เลขที่ เวลา ช่องทาง GP ณ ตอนขาย รายการ ราคาต่อหน่วย ทุนต่อหน่วย)
+const sales = (() => { const v = load('sales', []); return Array.isArray(v) ? v.filter(x => x && x.no && Array.isArray(x.lines)) : []; })();
+function saveSales() { try { localStorage.setItem('sales', JSON.stringify(sales)); return true; } catch (e) { return false; } }
+const saleNet = s => s.ch === 'shop' ? s.total : r2(s.total * (1 - s.gp / 100));
+// กำไรคิดเฉพาะสินค้าที่มีทุนในระบบ (ได้รับจริงหลังหัก GP − ทุน) สินค้าที่ไม่มีทุนไม่นับ
+const saleProfit = s => r2(s.lines.filter(l => l.k > 0).reduce((a, l) => a + l.p * l.q * (1 - s.gp / 100) - l.k * l.q, 0));
+const noCost = s => s.lines.filter(l => !(l.k > 0)).length;
+function salesCount() {
+  const k = dayKey(new Date()), today = sales.filter(x => x.no.startsWith('KN' + k));
+  $('histsub').textContent = today.length ? `วันนี้ ${today.length} บิล · ฿${baht(r2(today.reduce((a, x) => a + x.total, 0)))}` : sales.length ? `ทั้งหมด ${sales.length} บิล` : 'ยังไม่มีบิล';
+}
+let hr = 'today';
+function inRange(s) {
+  const d = new Date(s.t), now = new Date();
+  if (hr === 'today') return d.toDateString() === now.toDateString();
+  if (hr === '7') return now - d < 7 * 864e5 && d >= new Date(now.getFullYear(), now.getMonth(), now.getDate() - 6);
+  if (hr === 'month') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+  return true;
+}
+const hRows = () => sales.filter(inRange).sort((a, b) => b.t - a.t);
+const tdate = t => new Date(t).toLocaleDateString('th-TH', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+const ttime = t => { const d = new Date(t); return `${p2(d.getHours())}:${p2(d.getMinutes())}`; };
+function histRender() {
+  const rows = hRows(), sum = rows.reduce((a, s) => a + s.total, 0), net = rows.reduce((a, s) => a + saleNet(s), 0);
+  const profit = rows.reduce((a, s) => a + saleProfit(s), 0), miss = rows.reduce((a, s) => a + noCost(s), 0);
+  const byCh = Object.keys(CHN).map(c => [c, rows.filter(s => s.ch === c)]).filter(([, a]) => a.length);
+  $('h-sum').innerHTML = `<div class="hsum"><div><span>บิล</span><b>${rows.length.toLocaleString('th-TH')}</b></div><div><span>ยอดขาย</span><b>฿${baht(r2(sum))}</b></div><div><span>กำไร${miss ? '*' : ''}</span><b class="${profit < 0 ? 'neg' : ''}">฿${baht(r2(profit))}</b></div></div>
+    ${byCh.length ? `<p class="hch">${byCh.map(([c, a]) => `${CHN[c]} ${a.length} บิล ฿${baht(r2(a.reduce((x, s) => x + s.total, 0)))}`).join(' · ')}${net !== sum ? ` · ได้รับจริงหลังหัก GP ฿${baht(r2(net))}` : ''}</p>` : ''}
+    ${miss ? `<p class="hch">* กำไรไม่นับ ${miss} รายการที่ไม่มีทุนในระบบ</p>` : ''}`;
+  if (!rows.length) { $('h-list').innerHTML = `<p class="empty">${sales.length ? 'ไม่มีบิลในช่วงนี้' : 'ยังไม่มีประวัติ กด “ยืนยันการขาย” ในหน้าใบเสร็จเพื่อบันทึก'}</p>`; return; }
+  let last = '', html = '';
+  for (const s of rows) {
+    const d = tdate(s.t); if (d !== last) { html += `<p class="hday">${d}</p>`; last = d; }
+    html += `<details class="hbill" data-no="${esc(s.no)}"><summary><span class="pill ${s.ch}">${CHN[s.ch]}</span><span class="no"><b>${ttime(s.t)}</b> · ${s.lines.length} รายการ<br>${esc(s.no)}</span><span class="amt">฿${baht(s.total)}</span></summary>
+      <div class="bd"><table><tbody>${s.lines.map(l => `<tr><th scope="row">${esc(l.n)}<br><small>${l.q} ${esc(l.u)} × ฿${baht(l.p)}</small></th><td>฿${baht(r2(l.p * l.q))}</td></tr>`).join('')}
+      ${s.ch !== 'shop' ? `<tr><th scope="row">ได้รับจริง (หัก GP ${s.gp}%)</th><td>฿${baht(saleNet(s))}</td></tr>` : ''}
+      ${noCost(s) < s.lines.length ? `<tr><th scope="row">กำไร${noCost(s) ? ' *' : ''}</th><td class="${saleProfit(s) < 0 ? 'neg' : ''}">฿${baht(saleProfit(s))}</td></tr>` : ''}</tbody></table>
+      <div class="row"><button type="button" data-h="view">ดูใบเสร็จ</button><button type="button" data-h="del" class="del">ลบ</button></div></div></details>`;
+  }
+  $('h-list').innerHTML = html;
+}
+$('histbtn').addEventListener('click', () => { openD($('hist')); histRender(); $('hist-h').focus(); });
+for (const r of document.querySelectorAll('input[name="hr"]')) r.addEventListener('change', () => { hr = r.value; histRender(); });
+let delArm = null, delT;
+$('h-list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-h]'); if (!b) return;
+  const no = b.closest('.hbill').dataset.no, s = sales.find(x => x.no === no); if (!s) return;
+  if (b.dataset.h === 'view') { openD($('rcpt')); drawReceipt(s); return; }
+  // ลบต้องกด 2 ครั้ง กันพลาด
+  if (delArm !== b) { clearTimeout(delT); delArm = b; b.textContent = 'กดอีกครั้งเพื่อลบ'; delT = setTimeout(() => { if (delArm === b) { b.textContent = 'ลบ'; delArm = null; } }, 3000); return; }
+  sales.splice(sales.indexOf(s), 1); saveSales(); delArm = null; salesCount(); histRender(); toast(`ลบบิล ${no} แล้ว`);
+});
+const HH = ['วันที่', 'เวลา', 'เลขที่', 'ช่องทาง', 'GP %', 'รหัส', 'ชื่อสินค้า', 'จำนวน', 'หน่วย', 'ราคาต่อหน่วย', 'รวม', 'ทุนต่อหน่วย', 'ยอดบิล', 'ได้รับจริงทั้งบิล'];
+function histTable() {
+  const out = [];
+  for (const s of hRows().slice().reverse()) {
+    const d = new Date(s.t), ds = `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+    s.lines.forEach((l, i) => out.push([ds, ttime(s.t), s.no, CHN[s.ch], s.gp, l.c, l.n, l.q, l.u, l.p, r2(l.p * l.q), l.k || '', i ? '' : s.total, i ? '' : saleNet(s)]));
+  }
+  return out;
+}
+const hrName = () => ({ today: 'วันนี้', 7: '7วัน', month: 'เดือนนี้', all: 'ทั้งหมด' })[hr];
+$('h-copy').addEventListener('click', () => {
+  const rows = histTable(); if (!rows.length) return toast('ไม่มีบิลในช่วงนี้');
+  copyText([HH, ...rows].map(a => a.map(v => String(v).replace(/[\t\r\n]+/g, ' ')).join('\t')).join('\n'), `คัดลอก ${rows.length} แถวแล้ว วางใน Excel หรือ Google Sheets ได้เลย`);
+});
+$('h-csv').addEventListener('click', async () => {
+  const rows = histTable(); if (!rows.length) return toast('ไม่มีบิลในช่วงนี้');
+  const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  const d = new Date(), fn = `sales-${hrName()}-${d.getFullYear()}${p2(d.getMonth() + 1)}${p2(d.getDate())}.csv`;
+  const file = new File(['\ufeff' + [HH, ...rows].map(a => a.map(q).join(',')).join('\r\n')], fn, { type: 'text/csv' });
+  // iPhone: ใช้เมนูแชร์ (บันทึกลงไฟล์ / ส่ง LINE / อีเมลได้) ถ้าไม่ได้ค่อยดาวน์โหลดตรง
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); toast('ดาวน์โหลดแล้ว ถ้าไม่มีไฟล์ขึ้น ใช้ปุ่มคัดลอกแทน'); }
+  catch (e) { toast('เครื่องนี้บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน'); }
+});
 // ใบเสร็จเป็นรูปภาพ: เลือกราคาหน้าร้าน/LINE MAN/Shopee หน้าร้านมี QR พร้อมเพย์ของร้าน ส่วนในแอปใส่โลโก้ร้านกับชื่อแอปแทน (ลูกค้าจ่ายในแอปอยู่แล้ว)
 const SHOP = { th: 'ร้านยาแก่นนครฟาร์มา', en: 'Kaennakorn pharma' };
 const PP = '00020101021130650016A000000677010112011501075360001028602150140000093814840303SCB5802TH530376462200716000000000138326963049F34';   // ถอดจาก QR ร้าน (Thai QR / แม่มณี)
@@ -633,7 +753,8 @@ function ppPayload(amount) {
 }
 console.assert(ppPayload(0) === PP && ppPayload(120).includes('5406120.00') && ppPayload(120).includes('010212'), 'ppPayload');
 const logoImg = new Image(); logoImg.src = 'icons/logo.png';
-let rch = 'shop', rcBlob = null;
+let rch = 'shop', rcBlob = null, rcSale = null;
+const CHN = { shop: 'หน้าร้าน', lm: 'LINE MAN', sp: 'Shopee' };
 $('rc-amt').checked = true;   // ทดสอบสแกนโอนจริงกับร้านแล้ว ใช้ได้ จึงเปิดเป็นค่าเริ่มต้น
 try { if (localStorage.getItem('rcAmt') === '0') $('rc-amt').checked = false; } catch (e) {}
 // ตัดบรรทัดภาษาไทย (ไม่มีช่องว่าง) ด้วย Intl.Segmenter ถ้าไม่มีให้ตัดทีละตัวอักษร
@@ -643,29 +764,44 @@ function wrap(ctx, text, max) {
   for (const w of seg) { if (ctx.measureText(cur + w).width > max && cur) { lines.push(cur.trim()); cur = w.trimStart(); } else cur += w; }
   if (cur.trim()) lines.push(cur.trim()); return lines;
 }
-async function drawReceipt() {
+// เลขที่ใบเสร็จ: KN + ปี พ.ศ. 2 หลัก + เดือน + วัน - ลำดับของวัน (นับเฉพาะบิลที่ยืนยันขายแล้ว)
+const p2 = n => String(n).padStart(2, '0');
+const dayKey = d => `${String(d.getFullYear() + 543).slice(2)}${p2(d.getMonth() + 1)}${p2(d.getDate())}`;
+function nextNo(d = new Date()) {
+  const k = dayKey(d), used = new Set(sales.map(x => x.no));
+  let n = sales.filter(x => x.no.startsWith('KN' + k)).length + 1;
+  while (used.has(`KN${k}-${String(n).padStart(3, '0')}`)) n++;
+  return `KN${k}-${String(n).padStart(3, '0')}`;
+}
+// ร่างการขายจากตะกร้า ตามช่องทางที่เลือก (ช่องทางแอปตัดยาที่ขายหน้าร้านเท่านั้นออก)
+function draftSale() {
   const all = cartLines(), lines = rch === 'shop' ? all : all.filter(([x]) => CAT[catOf(x[0])].online !== false);
-  const skip = all.length - lines.length;
-  $('rc-amtw').hidden = rch !== 'shop';
-  $('rc-note').textContent = skip ? `ไม่ใส่ ${skip} รายการที่ขายหน้าร้านเท่านั้นในใบเสร็จนี้` : '';
-  try { await Promise.all([document.fonts.load('700 40px Anuphan'), document.fonts.load('400 30px Anuphan'), logoImg.decode()]); } catch (e) {}
   const unit = x => rch === 'shop' ? x[4] : appOf(x[4], rch);
-  const total = r2(lines.reduce((s, [x, q]) => s + unit(x) * q, 0));
-  const W = 1080, P = 72, F = 'Anuphan, "Noto Sans Thai", sans-serif', col = { shop: '#0d2a22', lm: '#00863a', sp: '#d73211' }[rch];
+  const ls = lines.map(([x, q]) => ({ c: x[0], n: x[1], u: x[2], q, p: unit(x), k: x[3] || 0 }));
+  const total = r2(ls.reduce((s, l) => s + l.p * l.q, 0));
+  return { no: nextNo(), t: Date.now(), ch: rch, gp: rch === 'shop' ? 0 : rate[rch], amt: rch === 'shop' && $('rc-amt').checked && total > 0, lines: ls, total, skip: all.length - lines.length };
+}
+async function drawReceipt(sale) {
+  const draft = !sale; sale = sale || draftSale(); rcSale = sale;
+  const ch = sale.ch, total = sale.total, no = sale.no;
+  $('rc-amtw').hidden = ch !== 'shop' || !draft;
+  $('rc-note').textContent = draft && sale.skip ? `ไม่ใส่ ${sale.skip} รายการที่ขายหน้าร้านเท่านั้นในใบเสร็จนี้` : '';
+  rcState(draft ? null : sale);
+  try { await Promise.all([document.fonts.load('700 40px Anuphan'), document.fonts.load('400 30px Anuphan'), logoImg.decode()]); } catch (e) {}
+  const W = 1080, P = 72, F = 'Anuphan, "Noto Sans Thai", sans-serif', col = { shop: '#0d2a22', lm: '#00863a', sp: '#d73211' }[ch];
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   ctx.font = `600 34px ${F}`;
-  const rows = lines.map(([x, q]) => ({ name: wrap(ctx, x[1], W - P * 2 - 260), sub: `${q} ${x[2]} × ฿${baht(unit(x))}`, sum: '฿' + baht(r2(unit(x) * q)) }));
-  const H = 520 + rows.reduce((s, r) => s + r.name.length * 46 + 58, 0) + 200 + (rch === 'shop' ? 760 : 420) + 120;
+  const rows = sale.lines.map(l => ({ name: wrap(ctx, l.n, W - P * 2 - 260), sub: `${l.q} ${l.u} × ฿${baht(l.p)}`, sum: '฿' + baht(r2(l.p * l.q)) }));
+  const H = 520 + rows.reduce((s, r) => s + r.name.length * 46 + 58, 0) + 200 + (ch === 'shop' ? 760 : 420) + 120;
   cv.width = W; cv.height = H;
   ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#e6f4ee'; ctx.fillRect(0, 0, W, 300);
   const lh = 200, lw = logoImg.naturalWidth ? lh * logoImg.naturalWidth / logoImg.naturalHeight : 0;
   if (lw) ctx.drawImage(logoImg, (W - lw) / 2, 50, lw, lh);
-  const now = new Date(), p2 = n => String(n).padStart(2, '0');
-  const no = `KN${String(now.getFullYear() + 543).slice(2)}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}`;
+  const now = new Date(sale.t);
   let y = 390; ctx.textAlign = 'left'; ctx.fillStyle = '#0d2a22';
   ctx.font = `700 52px ${F}`; ctx.fillText('ใบเสร็จรับเงิน', P, y);
-  const chName = { shop: 'หน้าร้าน', lm: 'LINE MAN', sp: 'Shopee' }[rch];
+  const chName = CHN[ch];
   ctx.font = `700 30px ${F}`; const pw = ctx.measureText(chName).width + 48;
   ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect(W - P - pw, y - 44, pw, 60, 30); ctx.fill();
   ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.fillText(chName, W - P - pw / 2, y - 3);
@@ -683,10 +819,10 @@ async function drawReceipt() {
   ctx.fillStyle = '#0d2a22'; ctx.font = `700 40px ${F}`; ctx.textAlign = 'left'; ctx.fillText(`รวม ${rows.length} รายการ`, P, y);
   ctx.fillStyle = col; ctx.font = `700 64px ${F}`; ctx.textAlign = 'right'; ctx.fillText('฿' + baht(total), W - P, y + 8); y += 90;
   ctx.textAlign = 'center';
-  if (rch === 'shop') {
+  if (ch === 'shop') {
     ctx.fillStyle = '#f2f7f5'; ctx.beginPath(); ctx.roundRect(P, y, W - P * 2, 700, 32); ctx.fill();
     ctx.fillStyle = '#0b3f74'; ctx.font = `700 34px ${F}`; ctx.fillText('สแกนจ่ายด้วย Thai QR / พร้อมเพย์', W / 2, y + 66);
-    const amt = $('rc-amt').checked && total > 0 ? total : 0;
+    const amt = sale.amt ? total : 0;
     if (window.qrcode) {
       const q = qrcode(0, 'M'); q.addData(ppPayload(amt)); q.make();
       const n = q.getModuleCount(), size = 440, m = size / (n + 8), x0 = (W - size) / 2, y0 = y + 100;
@@ -699,7 +835,7 @@ async function drawReceipt() {
   } else {
     if (lw) ctx.drawImage(logoImg, (W - lw * .8) / 2, y, lw * .8, lh * .8);
     y += lh * .8 + 40;
-    const app = rch === 'lm' ? 'LINE MAN' : 'Shopee';
+    const app = CHN[ch];
     ctx.font = `700 40px ${F}`; const bw = ctx.measureText('สั่งซื้อผ่าน ' + app).width + 80;
     ctx.fillStyle = col; ctx.beginPath(); ctx.roundRect((W - bw) / 2, y, bw, 84, 42); ctx.fill();
     ctx.fillStyle = '#ffffff'; ctx.fillText('สั่งซื้อผ่าน ' + app, W / 2, y + 56);
@@ -716,6 +852,27 @@ async function drawReceipt() {
   rcBlob && (rcBlob.fileName = `ใบเสร็จ-${no}.png`);
 }
 $('cart-rc').addEventListener('click', () => { if (!cartLines().length) return toast('ตะกร้ายังว่าง'); openD($('rcpt')); drawReceipt(); });
+// ยืนยันการขาย: บันทึกบิลลงประวัติในเครื่อง แล้วล้างตะกร้าเพื่อขายบิลถัดไป (รูปใบเสร็จยังแชร์ต่อได้)
+function rcState(done) {
+  for (const r of document.querySelectorAll('input[name="rch"]')) { r.disabled = !!done; if (done) r.checked = r.value === done.ch; }
+  const b = $('rc-ok');
+  b.hidden = false; b.disabled = !!done;
+  b.textContent = done ? `✓ บันทึกการขายแล้ว · ${done.no}` : 'ยืนยันการขาย';
+  b.classList.toggle('done', !!done);
+}
+$('rc-ok').addEventListener('click', () => {
+  const s = rcSale; if (!s || $('rc-ok').disabled) return;
+  if (!s.lines.length) return toast('ไม่มีรายการให้บันทึก');
+  if (sales.some(x => x.no === s.no)) s.no = nextNo(new Date(s.t));
+  const rec = { no: s.no, t: s.t, ch: s.ch, gp: s.gp, amt: s.amt, total: s.total, lines: s.lines };
+  sales.push(rec);
+  if (!saveSales()) { sales.pop(); return toast('บันทึกไม่สำเร็จ พื้นที่ในเครื่องเต็ม ลองดาวน์โหลดประวัติแล้วลบบิลเก่า'); }
+  for (const k of Object.keys(cart)) delete cart[k];
+  saveCart(); renderCart(); salesCount();
+  drawReceipt(rec);
+  toast(`บันทึกการขาย ${rec.no} แล้ว · ยอด ฿${baht(rec.total)}`);
+});
+salesCount();
 for (const r of document.querySelectorAll('input[name="rch"]')) r.addEventListener('change', () => { rch = r.value; drawReceipt(); });
 $('rc-amt').addEventListener('change', e => { try { localStorage.setItem('rcAmt', e.target.checked ? '1' : '0'); } catch (er) {} drawReceipt(); });
 $('rc-share').addEventListener('click', async () => {
@@ -927,7 +1084,7 @@ Promise.all([
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222051103';
+  const APP_V = '20261222051431';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
