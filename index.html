@@ -449,10 +449,11 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
       </div>
       <details class="shopset"><summary>ข้อมูลร้านบนหัวเอกสาร <small id="d-shopst"></small></summary>
         <label class="fld"><span>ชื่อร้าน</span><input id="s-name" type="text" autocomplete="off"></label>
+        <label class="fld"><span>เภสัชกรผู้มีหน้าที่ปฏิบัติการ</span><input id="s-ph" type="text" autocomplete="off"></label>
         <label class="fld"><span>เลขประจำตัวผู้เสียภาษี</span><input id="s-tax" type="text" inputmode="numeric" autocomplete="off"></label>
         <label class="fld"><span>ที่อยู่ร้าน</span><input id="s-addr" type="text" autocomplete="off"></label>
         <label class="fld"><span>เบอร์โทร</span><input id="s-tel" type="tel" autocomplete="off"></label>
-        <p class="note">เก็บไว้ในเครื่องนี้ กรอกครั้งเดียวใช้ได้ตลอด</p>
+        <p class="note">ตั้งค่าเริ่มต้นตามแบบฟอร์มร้านแล้ว แก้ได้ แอปจำในเครื่องนี้ ลบช่องให้ว่างเพื่อกลับค่าเดิม</p>
       </details>
       <p id="d-note2" class="note"></p>
       <div id="d-pages"></div>
@@ -1064,16 +1065,17 @@ function bahtText(n) {
 }
 console.assert(bahtText(500) === 'ห้าร้อยบาทถ้วน' && bahtText(21.5) === 'ยี่สิบเอ็ดบาทห้าสิบสตางค์' && bahtText(101) === 'หนึ่งร้อยเอ็ดบาทถ้วน' && bahtText(1000001) === 'หนึ่งล้านเอ็ดบาทถ้วน' && bahtText(11) === 'สิบเอ็ดบาทถ้วน' && bahtText(1250000.01) === 'หนึ่งล้านสองแสนห้าหมื่นบาทหนึ่งสตางค์', 'bahtText');
 
-const shop = Object.assign({ name: SHOP.th, tax: '', addr: '', tel: '' }, objOf(load('shopInfo', {})));
+const SHOP_DEF = { name: SHOP.th, ph: 'ภก.ศุภกร พรมโนนศรี', tax: '1589900106761', addr: '277/19 ถ.กลางเมือง ต.ในเมือง อ.เมือง จ.ขอนแก่น 40000', tel: '080-625-4666' };
+const shop = (() => { const v = objOf(load('shopInfo', {})), o = {}; for (const k in SHOP_DEF) o[k] = typeof v[k] === 'string' && v[k].trim() ? v[k] : SHOP_DEF[k]; return o; })();
 const docSeq = Object.assign({ QT: 0, RC: 0 }, objOf(load('docSeq', {})));
 let dt = 'QT', dch = 'shop', docPages = [], docState = null;
 const DOCT = { QT: { th: 'ใบเสนอราคา', en: 'QUOTATION' }, RC: { th: 'ใบเสร็จรับเงิน', en: 'RECEIPT' } };
 const yy = () => String(new Date().getFullYear() + 543).slice(2);
 const suggestNo = t => `${t}${yy()}-${String(docSeq[t] + 1).padStart(4, '0')}`;
 function shopStatus() { $('d-shopst').textContent = shop.addr && shop.tel ? '' : ' · ยังไม่ได้กรอก'; }
-for (const k of ['name', 'tax', 'addr', 'tel']) {
+for (const k of ['name', 'ph', 'tax', 'addr', 'tel']) {
   $('s-' + k).value = shop[k];
-  $('s-' + k).addEventListener('input', e => { shop[k] = e.target.value.trim(); save('shopInfo', shop); shopStatus(); drawDocSoon(); });
+  $('s-' + k).addEventListener('input', e => { shop[k] = e.target.value.trim() || SHOP_DEF[k]; save('shopInfo', shop); shopStatus(); drawDocSoon(); });
 }
 function docData() {
   const all = cartLines(), lines = dch === 'shop' ? all : all.filter(([x]) => CAT[catOf(x[0])].online !== false);
@@ -1112,12 +1114,13 @@ async function drawDoc() {
     const [cv, x] = mk();
     T(x, `หน้า ${pi + 1} / ${N}`, 210 - M, 292, { s: 8, a: 'right', c: '#555555' });
     // หัวเอกสาร: ชื่อร้าน เลขผู้เสียภาษี ที่อยู่ โลโก้
-    T(x, shop.name || SHOP.th, M, 22, { s: 15, b: 1 });
+    T(x, shop.name || SHOP.th, M, 19.5, { s: 15, b: 1 });
     x.font = `700 ${pt(15)}px ${F}`; const nw = x.measureText(shop.name || SHOP.th).width / k;
-    if (shop.tax) T(x, `เลขประจำตัวผู้เสียภาษี ${shop.tax}`, M + nw + 5, 22, { s: 9.5 });
-    T(x, [shop.addr, shop.tel && `โทร ${shop.tel}`].filter(Boolean).join('  ') || ' ', M, 29, { s: 9.5 });
+    if (shop.tax) T(x, `เลขประจำตัวผู้เสียภาษี ${shop.tax}`, M + nw + 5, 19.5, { s: 9.5 });
+    T(x, [shop.addr, shop.tel && `โทร ${shop.tel}`].filter(Boolean).join('  ') || ' ', M, 25.5, { s: 9.5 });
+    if (shop.ph) T(x, `เภสัชกรผู้มีหน้าที่ปฏิบัติการ ${shop.ph}`, M, 31, { s: 9 });
     if (logoImg.naturalWidth) { const lh = 15, lw = lh * logoImg.naturalWidth / logoImg.naturalHeight; x.drawImage(logoImg, (210 - M - lw) * k, 10 * k, lw * k, lh * k); }
-    line(x, M, 33, 210 - M, 33);
+    line(x, M, 33.5, 210 - M, 33.5);
     // แถบชื่อเอกสาร
     x.fillStyle = '#ececec'; x.fillRect(M * k, 35 * k, (210 - 2 * M) * k, 10 * k);
     T(x, `${DOCT[d.t].th}  ${DOCT[d.t].en}`, 105, 42, { s: 13, b: 1, a: 'center' });
@@ -1170,8 +1173,10 @@ async function drawDoc() {
         line(x, sx0, sy + 10, sx0 + sw, sy + 10, '#222222', 1.5);
         T(x, h1, sx0 + 2, sy + 4.5, { s: 8.5 }); if (h2) T(x, h2, sx0 + 2, sy + 8.6, { s: 8.5, b: 1 });
         const cx = sx0 + sw / 2;
-        T(x, '...............................................', cx, sy + 23, { s: 9, a: 'center', c: '#666666' });
-        T(x, `ลงนาม${who || h1}`, cx, sy + 27.5, { s: 9, a: 'center' });
+        const own = h1.startsWith('ในนาม') && shop.ph, o = own ? -4 : 0;
+        T(x, '...............................................', cx, sy + 23 + o, { s: 9, a: 'center', c: '#666666' });
+        if (own) T(x, `(${shop.ph})`, cx, sy + 23.4, { s: 9, a: 'center' });
+        T(x, `ลงนาม${who || h1}`, cx, sy + 27.5, { s: own ? 8.5 : 9, a: 'center' });
         T(x, 'วันที่ ....... / ....... / ..........', cx, sy + 32, { s: 8.5, a: 'center' });
       });
     }
@@ -1318,7 +1323,7 @@ Promise.all([
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222052554';
+  const APP_V = '20261222053035';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
