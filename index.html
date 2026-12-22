@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>เช็คราคายาและ GP</title>
-<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP เลือกปัดราคาในแอปเป็นบาทเต็ม ลงท้าย 9 หรือทีละ 5 ได้ ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
+<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -239,14 +239,6 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
     <label class="rate glass"><span>LINE MAN<small>ค่า GP</small></span><i><input id="gp-lm" type="number" min="0" max="90" step="0.1" inputmode="decimal">%</i></label>
     <label class="rate sp glass"><span>Shopee<small>ค่า GP</small></span><i><input id="gp-sp" type="number" min="0" max="90" step="0.1" inputmode="decimal">%</i></label>
   </div>
-  <div class="round glass" role="radiogroup" aria-labelledby="round-l">
-    <span id="round-l">ปัดราคา<small>ในแอป</small></span>
-    <div class="seg">
-      <label><input type="radio" name="round" value="int">บาทเต็ม</label>
-      <label><input type="radio" name="round" value="9">ลงท้าย 9</label>
-      <label><input type="radio" name="round" value="5">ทีละ 5</label>
-    </div>
-  </div>
   <button id="calcbtn" type="button" class="calcb glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"></path></svg><span>คำนวณราคาเอง<small>กรอกตัวเลขได้เลย ไม่ต้องค้นหายา</small></span></button>
   <label class="tele glass minp"><span>เตือนกำไรต่ำกว่า<small>ไฮไลต์การ์ดและกรองได้</small></span><i><input id="minp" type="number" min="0" max="90" step="1" inputmode="decimal" aria-label="เกณฑ์กำไรต่ำ เปอร์เซ็นต์">%</i></label>
   <label class="tele glass"><input id="tele" type="checkbox"><span>ร้านเปิด Telepharmacy แล้ว<small>โชว์ราคาแอปของยาอันตรายและยาบรรจุเสร็จ</small></span></label>
@@ -273,7 +265,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
   <button id="more" type="button" hidden>แสดงเพิ่ม</button>
 </main>
 <footer class="wrap">
-  <p class="note">ราคาในแอป = ราคาหน้าร้าน ÷ (1 − GP) แล้วปัดขึ้นตามแบบที่เลือก (บาทเต็ม / ลงท้าย 9 / ทีละ 5) จึงได้รับเงินไม่น้อยกว่าราคาหน้าร้านหลังหัก GP เสมอ ทุนใช้ราคาทุนล่าสุด (ถ้าไม่มีใช้ทุนเฉลี่ย) กำไร % คิดจากราคาขาย</p>
+  <p class="note">ราคาในแอป = ราคาหน้าร้าน ÷ (1 − GP) แล้วปัดขึ้นเป็นบาทเต็ม จึงได้รับเงินไม่น้อยกว่าราคาหน้าร้านหลังหัก GP เสมอ ทุนใช้ราคาทุนล่าสุด (ถ้าไม่มีใช้ทุนเฉลี่ย) กำไร % คิดจากราคาขาย</p>
   <p class="note">ยาควบคุมพิเศษขายได้เฉพาะหน้าร้าน ยาอันตรายและยาบรรจุเสร็จลงแอปได้เมื่อเปิด Telepharmacy ถ้าประเภทไม่ถูก แก้ได้ในปุ่ม “รายละเอียด” ของรายการนั้น แล้วกดปุ่มด้านล่างเพื่อคัดลอกส่งให้ทีมแก้ข้อมูล</p>
   <button id="exp-open" class="ghost" type="button" aria-haspopup="dialog">ส่งออกราคาไปลงเมนู LINE MAN / Shopee</button>
   <button id="fix-copy" class="ghost" type="button">คัดลอกรายการที่แก้ประเภท</button>
@@ -419,8 +411,7 @@ console.assert(letterOf('โอคุชิ') === 'อ' && letterOf('3M') === '0
 let items = [], hay = [], first = {}, start = 0, letter = null, shown = PAGE, rate = { ...DEF }, filter = 'all', cats = {};
 const byCode = new Map(), idxOf = new Map(), qty = {};   // qty = จำนวนต่อการ์ด เก็บในหน่วยความจำเท่านั้น
 try { Object.assign(rate, JSON.parse(localStorage.getItem('gpRates') || '{}')); } catch (e) {}
-let round = 'int';
-try { const m = localStorage.getItem('roundMode'); if (['int', '9', '5'].includes(m)) round = m; } catch (e) {}
+const round = 'int';   // ราคาในแอปปัดขึ้นเป็นบาทเต็มเสมอ (เอาตัวเลือกปัดราคาออกแล้ว)
 // ค่าที่เก็บไว้อาจเสีย/ถูกแก้มือ กรองให้เหลือแต่รูปแบบที่ถูก
 const objOf = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const favs = new Set([].concat(load('favs', [])).filter(c => typeof c === 'string'));
@@ -742,7 +733,7 @@ function calcRender() {
     const pc = v => ((v - cost) / v * 100).toFixed(1) + '%';
     out.innerHTML = `<div class="cbig" style="--p:var(--ink)"><span>ราคาหน้าร้านแนะนำ</span><b>฿${short(shop)}</b><small>ทุน ฿${baht(cost)} กำไร ฿${baht(shop - cost)} (${pc(shop)})</small></div>
       <div class="cbig" style="--p:${cCol()};margin-top:8px"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} กำไร ฿${baht(r.net - cost)} (${pc(r.net)})</small></div>
-      <p class="note">ปัดราคาแบบ${{ int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' }[round]}ตามที่ตั้งไว้ กำไร % คิดจากราคาขาย ราคาในแอปคิดจากราคาหน้าร้านแนะนำ</p>`;
+      <p class="note">ราคาปัดขึ้นเป็นบาทเต็ม กำไร % คิดจากราคาขาย ราคาในแอปคิดจากราคาหน้าร้านแนะนำ</p>`;
     return;
   }
   if (cmode === 'promo') {
@@ -761,9 +752,8 @@ function calcRender() {
     return;
   }
   if (cmode === 'want') {
-    const r = gpCalc(amt, g, round), opt = { int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' };
+    const r = gpCalc(amt, g, round);
     out.innerHTML = `<div class="cbig" style="--p:${cCol()}"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} หลังหัก GP ${gp}%</small></div>
-      <div class="copts">${['int', '9', '5'].map(m => `<div class="${m === round ? 'on' : ''}"><span>${opt[m]}</span><b>฿${short(gpCalc(amt, g, m).app)}</b></div>`).join('')}</div>
       <table><tbody><tr><th scope="row">หัก GP ${gp}%</th><td>฿${baht(r.fee)}</td></tr><tr><th scope="row">ได้รับจริง</th><td>฿${baht(r.net)}</td></tr>${gain(r.net)}</tbody></table>`;
   } else {
     const fee = amt * g, net = amt - fee;
@@ -798,7 +788,7 @@ const XH = ['รหัส', 'ชื่อสินค้า', 'หน่วย',
 const xVals = r => [r.code, r.name, r.unit, r.bc, r.cat, r.shop, r.app];
 function expRender() {
   const rows = expRows(), name = xpf === 'lm' ? 'LINE MAN' : 'Shopee';
-  $('x-sum').textContent = rows.length ? `${rows.length.toLocaleString('th-TH')} รายการ · ราคา ${name} GP ${rate[xpf]}% ปัดแบบ${{ int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' }[round]}${tele ? ' · รวมยาที่ต้องผ่าน Telepharmacy' : ''}` : 'ไม่มีรายการให้ส่งออก';
+  $('x-sum').textContent = rows.length ? `${rows.length.toLocaleString('th-TH')} รายการ · ราคา ${name} GP ${rate[xpf]}%${tele ? ' · รวมยาที่ต้องผ่าน Telepharmacy' : ''}` : 'ไม่มีรายการให้ส่งออก';
   $('x-prev').innerHTML = rows.length ? `<thead><tr>${XH.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, 5).map(r => `<tr>${xVals(r).map(v => `<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody>${rows.length > 5 ? `<tfoot><tr><td colspan="7">… และอีก ${(rows.length - 5).toLocaleString('th-TH')} รายการ</td></tr></tfoot>` : ''}` : '';
 }
 $('exp-open').addEventListener('click', () => { openD($('exp')); expRender(); });
@@ -891,10 +881,6 @@ for (const k of ['lm', 'sp']) {
     try { localStorage.setItem('gpRates', JSON.stringify(rate)); } catch (e) {}
     render(); renderCart();
   });
-}
-for (const r of document.querySelectorAll('input[name="round"]')) {
-  r.checked = r.value === round;
-  r.addEventListener('change', () => { round = r.value; save('roundMode', round); render(); renderCart(); });
 }
 $('tele').checked = tele;
 $('tele').addEventListener('change', e => { tele = e.target.checked; try { localStorage.setItem('tele', tele ? '1' : '0'); } catch (er) {} hay = items.map(hayOf); render(); renderCart(); });
