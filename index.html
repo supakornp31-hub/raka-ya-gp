@@ -230,6 +230,10 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .shopset { border: 1px solid var(--rule); border-radius: 14px; padding: 10px 12px; background: #ffffff; display: grid; gap: 8px; }
 .shopset summary { font-weight: 700; min-height: 32px; cursor: pointer; } .shopset small { font-weight: 400; color: var(--crit); }
 .shopset[open] { gap: 10px; }
+.sigset { display: grid; gap: 8px; border-top: 1px solid var(--rule); padding-top: 10px; } .sigset > span { font-weight: 700; font-size: 14px; }
+.sigbox { min-height: 90px; border: 1px dashed var(--rule); border-radius: 12px; display: grid; place-items: center; background: #ffffff; padding: 8px; }
+.sigbox img { max-width: 100%; max-height: 110px; } .sigbox small { color: var(--muted); }
+.sigup { display: flex; align-items: center; justify-content: center; cursor: pointer; }
 #d-pages img { width: 100%; height: auto; display: block; margin-bottom: 10px; border: 1px solid var(--rule); border-radius: 6px; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
 #printArea { display: none; }
 @media print {
@@ -453,6 +457,12 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
         <label class="fld"><span>เลขประจำตัวผู้เสียภาษี</span><input id="s-tax" type="text" inputmode="numeric" autocomplete="off"></label>
         <label class="fld"><span>ที่อยู่ร้าน</span><input id="s-addr" type="text" autocomplete="off"></label>
         <label class="fld"><span>เบอร์โทร</span><input id="s-tel" type="tel" autocomplete="off"></label>
+        <div class="sigset">
+          <span>ลายเซ็นเภสัชกร</span>
+          <div class="sigbox"><img id="s-sigimg" alt="ลายเซ็นที่บันทึกไว้" hidden><small id="s-signone">ยังไม่มีลายเซ็น</small></div>
+          <div class="sh-act"><label class="ghost sigup">ถ่าย / เลือกรูปลายเซ็น<input id="s-sigf" type="file" accept="image/*" hidden></label><button id="s-sigdel" type="button" class="ghost warn" hidden>ลบ</button></div>
+          <label class="chk"><input id="s-sigon" type="checkbox" checked><span>ใส่ลายเซ็นในช่องลงนามของร้าน<small>เซ็นปากกาสีเข้มบนกระดาษขาว แอปตัดพื้นหลังให้ เก็บไว้ในเครื่องนี้เท่านั้น</small></span></label>
+        </div>
         <p class="note">ตั้งค่าเริ่มต้นตามแบบฟอร์มร้านแล้ว แก้ได้ แอปจำในเครื่องนี้ ลบช่องให้ว่างเพื่อกลับค่าเดิม</p>
       </details>
       <p id="d-note2" class="note"></p>
@@ -1176,6 +1186,11 @@ async function drawDoc() {
         const own = h1.startsWith('ในนาม') && shop.ph, o = own ? -4 : 0;
         T(x, '...............................................', cx, sy + 23 + o, { s: 9, a: 'center', c: '#666666' });
         if (own) T(x, `(${shop.ph})`, cx, sy + 23.4, { s: 9, a: 'center' });
+        if (h1.startsWith('ในนาม') && sigImg && sigImg.naturalWidth && $('s-sigon').checked) {
+          const bh = 8.5, bw = sw - 8, base = sy + 23 + o; let ih = bh, iw = ih * sigImg.naturalWidth / sigImg.naturalHeight;
+          if (iw > bw) { iw = bw; ih = iw * sigImg.naturalHeight / sigImg.naturalWidth; }
+          x.drawImage(sigImg, (cx - iw / 2) * k, (base - 1 - ih) * k, iw * k, ih * k);
+        }
         T(x, `ลงนาม${who || h1}`, cx, sy + 27.5, { s: own ? 8.5 : 9, a: 'center' });
         T(x, 'วันที่ ....... / ....... / ..........', cx, sy + 32, { s: 8.5, a: 'center' });
       });
@@ -1186,6 +1201,81 @@ async function drawDoc() {
   $('d-pages').innerHTML = '';
   for (const c of out) { const im = new Image(); im.alt = `${DOCT[d.t].th} หน้า ${out.indexOf(c) + 1}`; im.src = c.toDataURL('image/png'); $('d-pages').appendChild(im); }
 }
+
+// ---------- ลายเซ็น: ตัดพื้นหลังจากรูปถ่าย เก็บในเครื่องเท่านั้น ----------
+let sigImg = null;
+function sigShow() {
+  const d = localStorage.getItem('sigImg') || '', on = load('sigOn', true) !== false;
+  $('s-sigon').checked = on; $('s-sigdel').hidden = !d; $('s-signone').hidden = !!d; $('s-sigimg').hidden = !d;
+  if (d) { $('s-sigimg').src = d; sigImg = new Image(); sigImg.src = d; } else { $('s-sigimg').removeAttribute('src'); sigImg = null; }
+}
+// หาเส้นหมึก (เข้มหรืออมน้ำเงิน) แล้วตัดเฉพาะกลุ่มเส้นที่ใหญ่ที่สุดกับเส้นที่อยู่ใกล้ ๆ
+function extractSig(img) {
+  const S = Math.min(1, 2000 / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.round(img.naturalWidth * S), h = Math.round(img.naturalHeight * S);
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true });
+  x.drawImage(img, 0, 0, w, h); const px = x.getImageData(0, 0, w, h).data;
+  // ความสว่างพื้นหลังเฉลี่ยรอบ ๆ (กันเงา/แสงสะท้อน) ใช้ตารางช่อง 32px
+  const G = 32, gw = Math.ceil(w / G), gh = Math.ceil(h / G), bg = new Float32Array(gw * gh);
+  for (let gy = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++) {
+    const L = [];
+    for (let y = gy * G; y < Math.min(h, gy * G + G); y += 4) for (let xx = gx * G; xx < Math.min(w, gx * G + G); xx += 4) { const i = (y * w + xx) * 4; L.push(px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11); }
+    L.sort((a, b) => a - b); bg[gy * gw + gx] = L[Math.floor(L.length * .8)] || 255;
+  }
+  const ink = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+    const i = (y * w + xx) * 4, r = px[i], g = px[i + 1], b = px[i + 2], L = r * .3 + g * .59 + b * .11;
+    const B = bg[Math.floor(y / G) * gw + Math.floor(xx / G)];
+    if (B - L > 45 || (b - r > 45 && B - L > 22)) ink[y * w + xx] = 1;
+  }
+  // กลุ่มเส้นที่ติดกัน (ขยายระยะ 3px)
+  const lab = new Int32Array(w * h).fill(-1), comps = [];
+  for (let st = 0; st < w * h; st++) {
+    if (!ink[st] || lab[st] >= 0) continue;
+    const q = [st], cp = { n: 0, x0: w, y0: h, x1: 0, y1: 0 }; lab[st] = comps.length;
+    while (q.length) {
+      const k = q.pop(), ky = (k / w) | 0, kx = k % w; cp.n++;
+      if (kx < cp.x0) cp.x0 = kx; if (kx > cp.x1) cp.x1 = kx; if (ky < cp.y0) cp.y0 = ky; if (ky > cp.y1) cp.y1 = ky;
+      for (let dy = -3; dy <= 3; dy++) for (let dx = -3; dx <= 3; dx++) {
+        const ny = ky + dy, nx = kx + dx; if (ny < 0 || nx < 0 || ny >= h || nx >= w) continue;
+        const nk = ny * w + nx; if (ink[nk] && lab[nk] < 0) { lab[nk] = lab[st]; q.push(nk); }
+      }
+    }
+    comps.push(cp);
+  }
+  if (!comps.length) return null;
+  const okc = comps.filter(cp => cp.x1 - cp.x0 < w * .45 && cp.y1 - cp.y0 < h * .45 && (cp.x1 - cp.x0 + 1) / (cp.y1 - cp.y0 + 1) < 12 && (cp.y1 - cp.y0 + 1) / (cp.x1 - cp.x0 + 1) < 12);
+  if (!okc.length) return null;
+  const big = okc.reduce((a, b) => (b.n > a.n ? b : a)); if (big.n < 40) return null;
+  const pad = Math.max(big.x1 - big.x0, big.y1 - big.y0) * .6;
+  const keep = comps.map((cp, i) => cp.n >= 8 && okc.includes(cp) && cp.x1 >= big.x0 - pad && cp.x0 <= big.x1 + pad && cp.y1 >= big.y0 - pad && cp.y0 <= big.y1 + pad ? i : -1).filter(i => i >= 0);
+  let x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (const i of keep) { const cp = comps[i]; x0 = Math.min(x0, cp.x0); y0 = Math.min(y0, cp.y0); x1 = Math.max(x1, cp.x1); y1 = Math.max(y1, cp.y1); }
+  const keepSet = new Set(keep), m = 6; x0 = Math.max(0, x0 - m); y0 = Math.max(0, y0 - m); x1 = Math.min(w - 1, x1 + m); y1 = Math.min(h - 1, y1 + m);
+  const ow = x1 - x0 + 1, oh = y1 - y0 + 1, o = document.createElement('canvas'); o.width = ow; o.height = oh;
+  const ox = o.getContext('2d'), od = ox.createImageData(ow, oh);
+  for (let y = 0; y < oh; y++) for (let xx = 0; xx < ow; xx++) {
+    const k = (y + y0) * w + xx + x0; if (!ink[k] || !keepSet.has(lab[k])) continue;
+    const i = k * 4, L = px[i] * .3 + px[i + 1] * .59 + px[i + 2] * .11, B = bg[Math.floor((y + y0) / G) * gw + Math.floor((xx + x0) / G)];
+    const j = (y * ow + xx) * 4; od.data[j] = 20; od.data[j + 1] = 40; od.data[j + 2] = 140; od.data[j + 3] = Math.max(140, Math.min(255, (B - L) * 3));
+  }
+  ox.putImageData(od, 0, 0);
+  // ย่อให้สูงไม่เกิน 240px ประหยัดพื้นที่
+  const k2 = Math.min(1, 240 / oh), f = document.createElement('canvas'); f.width = Math.round(ow * k2); f.height = Math.round(oh * k2);
+  f.getContext('2d').drawImage(o, 0, 0, f.width, f.height); return f.toDataURL('image/png');
+}
+$('s-sigf').addEventListener('change', async e => {
+  const file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+  const url = URL.createObjectURL(file), img = new Image(); img.src = url;
+  try { await img.decode(); } catch (err) { URL.revokeObjectURL(url); return toast('เปิดรูปไม่ได้ ลองรูปอื่น'); }
+  const d = extractSig(img); URL.revokeObjectURL(url);
+  if (!d) return toast('หาลายเซ็นในรูปไม่เจอ ลองถ่ายใกล้ขึ้น ใช้ปากกาสีเข้ม');
+  try { localStorage.setItem('sigImg', d); } catch (err) { return toast('บันทึกลายเซ็นไม่สำเร็จ พื้นที่ในเครื่องเต็ม'); }
+  sigShow(); drawDocSoon(); toast('บันทึกลายเซ็นแล้ว');
+});
+$('s-sigdel').addEventListener('click', () => { localStorage.removeItem('sigImg'); sigShow(); drawDocSoon(); toast('ลบลายเซ็นแล้ว'); });
+$('s-sigon').addEventListener('change', e => { save('sigOn', e.target.checked); drawDocSoon(); });
+sigShow();
 let docT; const drawDocSoon = () => { clearTimeout(docT); docT = setTimeout(drawDoc, 250); };
 // ใช้เลขที่แนะนำแล้ว ขยับตัวนับ (ถ้าผู้ใช้พิมพ์เลขเองไม่ขยับ)
 function useNo() { const d = docState; if (d && d.no === suggestNo(d.t)) { docSeq[d.t]++; save('docSeq', docSeq); } }
@@ -1323,7 +1413,7 @@ Promise.all([
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222053157';
+  const APP_V = '20261222054031';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
