@@ -157,6 +157,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 /* ปุ่มตะกร้าลอยมุมขวาล่าง เว้นขอบล่างของ iPhone */
 #cartbtn { position: fixed; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 12px 0 18px; border: 0; border-radius: 28px; background: var(--ink); color: #ffffff; font: 700 16px var(--font); box-shadow: 0 10px 28px rgba(13, 42, 34, .35), inset 0 1px 0 rgba(255, 255, 255, .3); }
 #cartbtn[hidden] { display: none; }
+.steps { margin: 8px 0 14px; padding-left: 22px; line-height: 1.7; font-size: 15px; text-align: left; }
 #cartbtn svg { width: 22px; height: 22px; }
 #cartn { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 16px; background: #ffffff; color: var(--ink); display: grid; place-items: center; }
 #toast { position: fixed; z-index: 20; left: 50%; translate: -50% 0; bottom: calc(84px + env(safe-area-inset-bottom)); max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 16px; background: var(--ink); color: #ffffff; font-size: 14px; font-weight: 700; box-shadow: var(--shadow); pointer-events: none; transition: opacity .2s ease; }
@@ -179,7 +180,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .ln-a .sum { margin-left: auto; font-size: 18px; }
 .ln-a .del { min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent; color: var(--crit); font: 700 14px var(--font); }
 .empty { padding: 24px 0; color: var(--muted); text-align: center; }
-.tot { border-top: 2px solid var(--ink); padding-top: 8px; display: grid; gap: 8px; }
+.tot { border-top: 1px solid var(--rule); padding-top: 8px; display: grid; gap: 8px; }
 .tot table { margin: 0; font-size: 15px; }
 .tot td { font-size: 17px; }
 .tot tr:first-child th, .tot tr:first-child td { border-top: 0; }
@@ -191,6 +192,8 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .minp { justify-content: space-between; }
 .minp i { font-style: normal; display: flex; align-items: center; gap: 4px; color: var(--muted); }
 .minp input { width: 60px; height: 44px; font: 700 16px var(--font); padding: 0 8px; border: 1px solid var(--rule); border-radius: 14px; background: rgba(255, 255, 255, .9); color: var(--ink); text-align: right; }
+.quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; flex: 1 1 100%; }
+.calcb.sellb { background: var(--ink); color: #ffffff; } .sellb small { color: rgba(255, 255, 255, .78); }
 .calcb { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-height: 56px; padding: 6px 14px; border-radius: 18px; font: 700 15px/1.15 var(--font); color: var(--ink); text-align: left; }
 .calcb svg { width: 26px; height: 26px; flex: none; }
 .calcb small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
@@ -199,6 +202,12 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .fld small { font-weight: 400; }
 .fld input { height: 52px; width: 100%; font: 700 20px var(--font); padding: 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; color: var(--ink); }
 .fl2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+.clr { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; color: var(--crit); font: 700 15px var(--font); }
+.cbot { border-top: 1px solid var(--rule); }
+.cbot:empty { display: none; }
+.cbot .cbig { padding: 10px 14px; margin: 0 !important; } .cbot .cbig b { font-size: 34px; }
+.cbot:has(.cbig + .cbig) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.cbot:has(.cbig + .cbig) .cbig b { font-size: 28px; } .cbot:has(.cbig + .cbig) .cbig small { font-size: 12px; }
 .cbig { border-radius: 18px; padding: 14px 16px; color: #ffffff; background: linear-gradient(180deg, var(--p), color-mix(in srgb, var(--p) 86%, #000000)); }
 .cbig span { font-size: 13px; font-weight: 700; } .cbig b { display: block; font: 700 40px/1.1 var(--font); }
 .cbig small { display: block; font-size: 13px; opacity: .9; }
@@ -207,7 +216,9 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .copts span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; } .copts b { font-size: 20px; }
 .copts .on { outline: 2px solid var(--ink); }
 #c-out table { margin: 10px 0 0; }
-.rch4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+[hidden] { display: none !important; }
+.rch.rch4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px; }
+.rch label { padding: 4px 8px; text-align: center; line-height: 1.2; }
 .xscroll { overflow-x: auto; } .xscroll table { font-size: 12px; white-space: nowrap; } .xscroll th, .xscroll td { text-align: left; padding-inline: 6px; }
 .rc-body { gap: 12px; padding-block: 8px; }
 .rch { display: flex; gap: 2px; padding: 3px; border-radius: 16px; background: rgba(13, 42, 34, .06); border: 1px solid var(--rule); }
@@ -239,7 +250,10 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
     <label class="rate glass"><span>LINE MAN<small>ค่า GP</small></span><i><input id="gp-lm" type="number" min="0" max="90" step="0.1" inputmode="decimal">%</i></label>
     <label class="rate sp glass"><span>Shopee<small>ค่า GP</small></span><i><input id="gp-sp" type="number" min="0" max="90" step="0.1" inputmode="decimal">%</i></label>
   </div>
-  <button id="calcbtn" type="button" class="calcb glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"></path></svg><span>คำนวณราคาเอง<small>กรอกตัวเลขได้เลย ไม่ต้องค้นหายา</small></span></button>
+  <div class="quick">
+  <button id="sellbtn" type="button" class="calcb glass sellb" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg><span>ขาย / ใบเสร็จ<small id="sellsub">เปิดตะกร้าขาย</small></span></button>
+  <button id="calcbtn" type="button" class="calcb glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"></path></svg><span>คำนวณราคา<small>กรอกตัวเลขเอง</small></span></button>
+  </div>
   <label class="tele glass minp"><span>เตือนกำไรต่ำกว่า<small>ไฮไลต์การ์ดและกรองได้</small></span><i><input id="minp" type="number" min="0" max="90" step="1" inputmode="decimal" aria-label="เกณฑ์กำไรต่ำ เปอร์เซ็นต์">%</i></label>
   <label class="tele glass"><input id="tele" type="checkbox"><span>ร้านเปิด Telepharmacy แล้ว<small>โชว์ราคาแอปของยาอันตรายและยาบรรจุเสร็จ</small></span></label>
 </div></header>
@@ -269,7 +283,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
   <p class="note">ยาควบคุมพิเศษขายได้เฉพาะหน้าร้าน ยาอันตรายและยาบรรจุเสร็จลงแอปได้เมื่อเปิด Telepharmacy ถ้าประเภทไม่ถูก แก้ได้ในปุ่ม “รายละเอียด” ของรายการนั้น แล้วกดปุ่มด้านล่างเพื่อคัดลอกส่งให้ทีมแก้ข้อมูล</p>
   <button id="exp-open" class="ghost" type="button" aria-haspopup="dialog">ส่งออกราคาไปลงเมนู LINE MAN / Shopee</button>
   <button id="fix-copy" class="ghost" type="button">คัดลอกรายการที่แก้ประเภท</button>
-  <p class="note"><strong>ใช้เป็นไอคอนบน iPhone:</strong> เปิดลิงก์หน้านี้ใน Safari แล้วกดปุ่มแชร์ เลือก “เพิ่มไปยังหน้าจอโฮม” ตั้งชื่อ เช่น “ราคายา” แล้วกดเพิ่ม</p>
+  <p class="note"><strong>ติดตั้งเป็นแอปบน iPhone:</strong> เปิด <a href="https://supakornp31-hub.github.io/raka-ya-gp/" target="_blank" rel="noopener">supakornp31-hub.github.io/raka-ya-gp</a> ใน Safari แล้วกดปุ่มแชร์ เลือก “เพิ่มไปยังหน้าจอโฮม” จะได้ไอคอน Kaen และใช้ตอนไม่มีเน็ตได้ (ถ้าเพิ่มจากหน้านี้จะได้ไอคอนสีเทา)</p>
 </footer>
 <button id="cartbtn" type="button" hidden aria-haspopup="dialog">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>
@@ -310,7 +324,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 </div>
 <div id="calc" class="dlg" role="dialog" aria-modal="true" aria-labelledby="calc-h" hidden>
   <div class="sheet">
-    <div class="sh-hd"><h2 id="calc-h" tabindex="-1">คำนวณราคาเอง</h2><button type="button" class="x" data-close aria-label="ปิดเครื่องคำนวณ">×</button></div>
+    <div class="sh-hd"><h2 id="calc-h" tabindex="-1">คำนวณราคา</h2><button id="c-reset" type="button" class="clr">ล้าง</button><button type="button" class="x" data-close aria-label="ปิดเครื่องคำนวณ">×</button></div>
     <div class="sh-body rc-body cf">
       <div class="rch" role="radiogroup" aria-label="แพลตฟอร์ม">
         <label class="lmc"><input type="radio" name="cpf" value="lm" checked>LINE MAN</label>
@@ -331,7 +345,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
       <label class="fld" id="c-discw" hidden><span>ลดราคา (%)</span><input id="c-disc" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="เช่น 10"></label>
       <div id="c-out" aria-live="polite"></div>
     </div>
-    <div class="tot"><div class="sh-act"><button id="c-reset" type="button" class="ghost warn">เริ่มใหม่</button></div></div>
+    <div class="tot cbot" id="c-big" aria-live="polite"></div>
   </div>
 </div>
 <div id="exp" class="dlg" role="dialog" aria-modal="true" aria-labelledby="exp-h" hidden>
@@ -552,10 +566,11 @@ function cartLines() { return Object.keys(cart).map(c => [byCode.get(c), cart[c]
 function renderCart() {
   const lines = cartLines(), units = lines.reduce((s, [, q]) => s + q, 0);
   $('cartbtn').hidden = !units; $('cartn').textContent = units;
+  $('sellsub').textContent = units ? `ในตะกร้า ${units} ชิ้น · ฿${baht(totals(lines).shop)}` : 'เปิดตะกร้าขาย';
   $('cartbtn').setAttribute('aria-label', `เปิดตะกร้า ${units} ชิ้น`);
   if ($('cart').hidden) return;
   $('cart-h').textContent = units ? `ตะกร้า · ${lines.length} รายการ ${units} ชิ้น` : 'ตะกร้า';
-  $('cart-list').innerHTML = !lines.length ? '<p class="empty">ยังไม่มีสินค้าในตะกร้า</p>' : lines.map(([x, q]) => {
+  $('cart-list').innerHTML = !lines.length ? '<div class="empty"><p><b>ยังไม่มีสินค้าในตะกร้า</b></p><ol class="steps"><li>ค้นหายา แล้วกด <b>+ ใส่ตะกร้า</b></li><li>กดปุ่ม <b>ขาย / ใบเสร็จ</b> หรือปุ่มตะกร้ามุมขวาล่าง</li><li>กด <b>สร้างใบเสร็จ</b> เลือกราคาหน้าร้าน LINE MAN หรือ Shopee</li></ol><button type="button" class="ghost" id="cart-find">ไปค้นหายา</button></div>' : lines.map(([x, q]) => {
     const off = CAT[catOf(x[0])].online === false;
     return `<div class="ln" data-code="${esc(x[0])}"><div><b>${esc(x[1])}</b><p class="meta">฿${short(x[4])} ต่อ ${esc(x[2])}${off ? ' · หน้าร้านเท่านั้น' : ''}</p></div>
       <div class="ln-a"><div class="step" role="group" aria-label="จำนวน ${esc(x[1])}"><button type="button" data-act="dec" aria-label="ลดจำนวน">−</button><span class="qv">${q}</span><button type="button" data-act="inc" aria-label="เพิ่มจำนวน">+</button></div>
@@ -718,6 +733,9 @@ let cpf = 'lm', cmode = 'want', ownGp = '';
 const cCol = () => cpf === 'sp' ? 'var(--sp)' : cpf === 'lm' ? 'var(--lm)' : 'var(--ink)';
 function calcSync() { $('c-gp').value = cpf === 'own' ? ownGp : rate[cpf]; }
 function calcRender() {
+  calcBody(); const big = $('c-big'); big.innerHTML = ''; for (const c of $('c-out').querySelectorAll('.cbig')) big.appendChild(c);
+}
+function calcBody() {
   const amt = parseFloat($('c-amt').value), gp = parseFloat($('c-gp').value), cost = parseFloat($('c-cost').value);
   $('c-amt-l').textContent = { want: 'อยากได้รับเงินจริง (บาท)', sell: 'ราคาขายในแอป (บาท)', margin: 'กำไรที่ต้องการ (% ของราคาขาย)', promo: 'ราคาปกติหน้าร้าน (บาท)' }[cmode];
   $('c-discw').hidden = cmode !== 'promo';
@@ -732,7 +750,7 @@ function calcRender() {
     const shop = niceUp(cost / (1 - amt / 100), round), r = gpCalc(shop, g, round);
     const pc = v => ((v - cost) / v * 100).toFixed(1) + '%';
     out.innerHTML = `<div class="cbig" style="--p:var(--ink)"><span>ราคาหน้าร้านแนะนำ</span><b>฿${short(shop)}</b><small>ทุน ฿${baht(cost)} กำไร ฿${baht(shop - cost)} (${pc(shop)})</small></div>
-      <div class="cbig" style="--p:${cCol()};margin-top:8px"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} กำไร ฿${baht(r.net - cost)} (${pc(r.net)})</small></div>
+      <div class="cbig" style="--p:${cCol()};margin-top:6px"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} กำไร ฿${baht(r.net - cost)} (${pc(r.net)})</small></div>
       <p class="note">ราคาปัดขึ้นเป็นบาทเต็ม กำไร % คิดจากราคาขาย ราคาในแอปคิดจากราคาหน้าร้านแนะนำ</p>`;
     return;
   }
@@ -811,7 +829,10 @@ $('x-csv').addEventListener('click', () => {
 });
 let armT;
 function clearArm() { clearTimeout(armT); const b = $('cart-clear'); delete b.dataset.arm; b.textContent = 'ล้างตะกร้า'; }
-$('cartbtn').addEventListener('click', () => { openD($('cart')); renderCart(); $('cart-h').focus(); });
+const openCart = () => { openD($('cart')); renderCart(); $('cart-h').focus(); };
+$('cartbtn').addEventListener('click', openCart);
+$('sellbtn').addEventListener('click', openCart);
+$('cart').addEventListener('click', e => { if (e.target.id === 'cart-find') { closeD(); setTimeout(() => { $('q').focus(); $('q').scrollIntoView({ block: 'center' }); }, 50); } });
 $('cart-list').addEventListener('click', e => {
   const b = e.target.closest('button[data-act]'); if (!b) return;
   const code = b.closest('[data-code]').dataset.code, act = b.dataset.act;
