@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เช็คราคายาและ GP</title>
+<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP เลือกปัดราคาในแอปเป็นบาทเต็ม ลงท้าย 9 หรือทีละ 5 ได้ ป้ายประเภทยา ยาอันตรายและยาควบคุมพิเศษแสดงว่าขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE กดดาวเก็บรายการโปรด กรองรายการได้ กดดูทุนและกำไรได้. หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP delivery calculator, cart, favorites.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<meta name="theme-color" content="#e6f4ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ราคายา">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<style>
+/* Design Read: เครื่องมือเช็คราคาหน้าเคาน์เตอร์ร้านยา สำหรับเจ้าของร้านและพนักงาน ใช้บนมือถือเป็นหลัก ภาษา liquid glass ตามที่เจ้าของสั่ง dial ENERGY 2 / RHYTHM 1 / MOTION 2
+   layout: ชื่อหน้าลอยบนพื้นหลังสี + แถบกระจกติดบน (ค้นหา + ตัวอักษร + ตัวกรอง) แล้วเป็นการ์ดกระจก แต่ละการ์ด = ชื่อยา + ป้ายประเภท + ราคา 3 ช่อง + จำนวน/ตะกร้า ทุนกับกำไรพับไว้ด้านล่าง
+   เหตุผล: กระจก = เจ้าของสั่ง liquid glass เอง เบลอจริงใช้ที่แถบติดบนที่เดียว เพราะเป็นที่เดียวที่มีเนื้อหาเลื่อนผ่านด้านหลัง การ์ดใช้แค่ความโปร่งแสงเพื่อให้เลื่อนลื่นบนมือถือ
+   สี = พื้นเขียวมินต์กับฟ้าน้ำแบบร้านยา ราคา LINE MAN เป็นเขียว LINE ราคา Shopee เป็นส้ม Shopee (ทำเข้มขึ้นให้ตัวเลขขาวอ่านออก) เพื่อให้รู้ว่าเป็นราคาแอปไหนโดยไม่ต้องอ่านป้าย
+   ตัวอักษร = Anuphan ตัวหนา อ่านไทยปนอังกฤษและตัวเลขได้ชัด  มุมโค้ง = การ์ด 24 ช่องราคา 16 ช่องกรอก 14 ตามลำดับชั้น
+   ธีมเดียวโดยตั้งใจ: กระจกใสต้องมีพื้นสว่างด้านหลังจึงจะเห็นเป็นกระจก */
+:root {
+  color-scheme: light;
+  --base: #e6f4ee; --ink: #0d2a22; --muted: #3f5650; --glass: rgba(255, 255, 255, .62); --edge: rgba(255, 255, 255, .85);
+  --lm: #00863a; --sp: #d73211; --crit: #b71c1c; --rule: rgba(13, 42, 34, .14); --star: #a86400;
+  --font: "Anuphan", "Leelawadee UI", "Noto Sans Thai", Tahoma, sans-serif;
+  --shadow: 0 8px 24px rgba(13, 60, 45, .10);
+}
+* { box-sizing: border-box; }
+button, summary, label { cursor: pointer; }
+button { font-family: var(--font); }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--base); color: var(--ink); font: 400 16px/1.5 var(--font); font-variant-numeric: tabular-nums; }
+/* พื้นหลังสีอยู่กับที่ ให้กระจกมีอะไรส่องผ่าน */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background:
+  radial-gradient(60vmax 50vmax at 8% 0%, #a8ecd0 0%, transparent 60%),
+  radial-gradient(55vmax 45vmax at 100% 20%, #a9dcf5 0%, transparent 60%),
+  radial-gradient(60vmax 50vmax at 30% 100%, #cdeeb4 0%, transparent 60%),
+  var(--base); }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left)); padding-right: max(16px, env(safe-area-inset-right)); }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.glass { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--shadow), inset 0 1px 0 #ffffff; }
+
+header .wrap { padding-top: calc(20px + env(safe-area-inset-top)); padding-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+header .t { flex: 100 1 220px; }
+.brand { display: block; width: min(180px, 48vw); height: auto; margin: 0 0 6px -6px; }
+h1 { font: 700 28px/1.2 var(--font); letter-spacing: -0.01em; margin: 0; text-wrap: balance; }
+header p { margin: 0; font-size: 13px; color: var(--muted); }
+.rates { display: flex; gap: 8px; flex: 1 1 auto; }
+.rate { --p: var(--lm); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex: 1 1 0; min-width: 0; height: 56px; padding: 0 6px 0 14px; border-radius: 18px; font-size: 13px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.rate.sp { --p: var(--sp); }
+.rate > span { color: color-mix(in srgb, var(--p) 80%, #000000); }   /* เข้มขึ้นให้ตัวหนังสือเล็กบนกระจกได้ 4.5:1 */
+.rate small, .round small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.rate i { font-style: normal; display: flex; align-items: center; gap: 4px; padding-right: 6px; color: var(--muted); }
+.rate input { width: 54px; height: 44px; font: 700 16px var(--font); padding: 0 8px; border: 1px solid var(--rule); border-radius: 14px; background: rgba(255, 255, 255, .9); color: var(--ink); text-align: right; }
+/* ปัดราคาในแอป: ปุ่มแบ่งส่วน 3 ช่อง ใช้ radio จริงซ่อนไว้ เพื่อให้ลูกศรคีย์บอร์ดและโปรแกรมอ่านจอใช้ได้เอง */
+.round { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; min-height: 56px; padding: 0 6px 0 14px; border-radius: 18px; font-size: 13px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.round .seg { display: flex; gap: 2px; margin-left: auto; padding: 3px; border-radius: 16px; background: rgba(255, 255, 255, .7); border: 1px solid var(--rule); }
+.round label { position: relative; display: flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 13px; font-size: 14px; transition: background-color .15s ease; }
+.round input { position: absolute; opacity: 0; inset: 0; margin: 0; pointer-events: none; }
+.round label:has(input:checked) { background: var(--ink); color: #ffffff; }
+.tele { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-height: 56px; padding: 6px 14px; border-radius: 18px; font-size: 13px; font-weight: 700; line-height: 1.15; }
+.tele input { width: 24px; height: 24px; flex: none; accent-color: var(--ink); margin: 0; }
+.tele small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
+.round label:has(input:focus-visible) { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.bar { position: sticky; top: calc(8px + env(safe-area-inset-top)); z-index: 2; }
+.bar .panel { padding: 8px; border-radius: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; background: rgba(255, 255, 255, .86); }
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .bar .panel { background: rgba(255, 255, 255, .66); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); }
+}
+.search { height: 52px; display: flex; align-items: center; gap: 8px; padding: 0 6px 0 16px; border-radius: 16px; background: rgba(255, 255, 255, .9); border: 1px solid var(--rule); color: var(--muted); font-weight: 700; font-size: 15px; }
+.search:focus-within { outline: 3px solid var(--ink); outline-offset: 2px; }
+.search svg { flex: none; width: 20px; height: 20px; }
+#q { flex: 1; min-width: 0; height: 100%; font: 500 17px var(--font); padding: 0 8px; border: 0; background: transparent; color: var(--ink); }
+#q::placeholder { color: var(--muted); }
+#q:focus-visible { outline: 0; }   /* วงโฟกัสอยู่ที่กล่องค้นหาทั้งกล่อง (.search:focus-within) */
+#az, #chips { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 3px; margin: -3px; }
+#az::-webkit-scrollbar, #chips::-webkit-scrollbar { display: none; }
+#az button { flex: none; min-width: 44px; height: 44px; padding: 0 6px; font: 700 16px var(--font); border: 0; border-radius: 14px; background: transparent; color: var(--ink); transition: background-color .15s ease; }
+#az button:hover { background: rgba(13, 42, 34, .10); }
+#az button:active { background: rgba(13, 42, 34, .20); }
+#az button[aria-pressed="true"], #chips button[aria-pressed="true"] { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+#chips { gap: 6px; }
+#chips button { flex: none; height: 44px; padding: 0 14px; font: 700 14px var(--font); border: 1px solid var(--rule); border-radius: 22px; background: rgba(255, 255, 255, .7); color: var(--ink); white-space: nowrap; transition: background-color .15s ease; }
+#chips button:hover { background: rgba(255, 255, 255, .95); }
+
+main { padding-block: 16px; display: grid; gap: 12px; }
+#count { color: var(--muted); font-size: 14px; scroll-margin-top: calc(200px + env(safe-area-inset-top)); }
+#list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 14px; }
+
+.it { border-radius: 24px; padding: 16px 16px 2px; display: grid; gap: 12px; align-content: start; }
+.it h2 { font: 700 19px/1.25 var(--font); margin: 0; overflow-wrap: anywhere; }
+.hd { display: flex; align-items: flex-start; gap: 4px; }
+.hd > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.meta { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; margin: 0; }
+.it > .meta { padding-bottom: 14px; }
+/* ป้ายประเภทยา: พื้นอ่อน ตัวหนังสือเข้มสีตามประเภท อ่านได้ 4.5:1 บนกระจก */
+.cats { margin: 4px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.cat { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.5; color: var(--c); background: color-mix(in srgb, var(--c) 10%, #ffffff); border: 1px solid color-mix(in srgb, var(--c) 30%, transparent); }
+.cH { --c: #0b5d3b; } .cD { --c: #a01818; } .cS { --c: #6b1f7a; } .cT { --c: #6a4b0f; } .cN { --c: #3f5650; } .cO { --c: #8a2f12; } .cQ { --c: #7a4a00; }
+.fav { flex: none; width: 44px; height: 44px; margin: -8px -8px 0 0; border: 0; border-radius: 14px; background: transparent; font-size: 24px; line-height: 1; color: var(--muted); }
+.fav[aria-pressed="true"] { color: var(--star); }
+.fav:active { background: rgba(13, 42, 34, .10); }
+.tags { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
+.tags.solo { grid-template-columns: 1.2fr 2fr; }
+.tag { border-radius: 16px; padding: 8px 12px; display: grid; align-content: space-between; min-width: 0; background: rgba(255, 255, 255, .8); border: 1px solid var(--edge); box-shadow: inset 0 1px 0 #ffffff; }
+.tag span { font-size: 12px; font-weight: 700; white-space: nowrap; }
+.tag b { font: 700 23px/1.15 var(--font); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.tag small { font-size: 12px; font-weight: 700; opacity: .85; }
+.tag.shop b { font-size: 32px; line-height: 1.05; }
+/* ราคาในแอป = สีของแอปนั้น ตัวเลขขาว ขอบบนสว่างแบบหยดแก้ว */
+.tag.lm, .tag.sp { color: #ffffff; border-color: transparent; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 6px 14px color-mix(in srgb, var(--p) 30%, transparent); background: linear-gradient(180deg, var(--p), color-mix(in srgb, var(--p) 86%, #000000)); }
+.tag.lm { --p: var(--lm); } .tag.sp { --p: var(--sp); }
+/* ห้ามลงแอป: แผงเรียบสีจาง ไม่ใช้สีแอป เพื่อไม่ให้ดูเหมือนมีราคาให้ตั้ง */
+.tag.off { align-content: center; gap: 2px; background: rgba(13, 42, 34, .06); border: 1px dashed rgba(13, 42, 34, .3); box-shadow: none; color: var(--muted); }
+.tag.off span { white-space: normal; font-size: 14px; color: var(--ink); }
+.tag.off small { opacity: 1; font-weight: 400; }
+
+/* จำนวน + ใส่ตะกร้า */
+.act { display: flex; align-items: center; gap: 8px; }
+.step { display: flex; align-items: center; border-radius: 16px; background: rgba(255, 255, 255, .8); border: 1px solid var(--rule); }
+.step button { width: 44px; height: 44px; border: 0; border-radius: 15px; background: transparent; color: var(--ink); font: 700 22px/1 var(--font); }
+.step button:active, .add:active, .ghost:active { background: rgba(13, 42, 34, .14); }
+.qv { min-width: 2.2em; text-align: center; font-weight: 700; }
+.add, .ghost { min-height: 44px; padding: 0 16px; border-radius: 16px; font: 700 15px var(--font); border: 1px solid var(--rule); background: rgba(255, 255, 255, .8); color: var(--ink); }
+.add { margin-left: auto; }
+
+summary { list-style: none; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; font-size: 14px; color: var(--muted); border-radius: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary strong { color: var(--ink); }
+summary .neg, td .neg, .neg { color: var(--crit); }
+summary .more { margin-left: auto; padding-right: 4px; color: var(--ink); font-weight: 700; display: flex; align-items: center; gap: 8px; }
+summary .more::after { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .15s ease; }
+details[open] summary .more::after { rotate: 225deg; translate: 0 2px; }
+summary:hover .more { text-decoration: underline; text-underline-offset: 3px; }
+summary:active { opacity: .6; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-bottom: 12px; }
+th, td { padding: 6px 0 6px 8px; text-align: right; border-top: 1px solid var(--rule); font-weight: 700; }
+th:first-child { text-align: left; padding-left: 0; color: var(--muted); font-weight: 400; }
+thead th { font-size: 13px; }
+thead .lm { color: color-mix(in srgb, var(--lm) 80%, #000000); } thead .sp { color: color-mix(in srgb, var(--sp) 80%, #000000); }
+.sep th { padding-top: 12px; font-size: 12px; font-weight: 700; }
+.catfix { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+.catfix select { flex: 1 1 160px; min-width: 0; height: 44px; padding: 0 10px; font: 700 15px var(--font); color: var(--ink); border: 1px solid var(--rule); border-radius: 14px; background: rgba(255, 255, 255, .9); }
+
+#more { justify-self: center; min-height: 52px; font: 700 16px var(--font); padding: 0 30px; border-radius: 18px; border: 0; background: var(--ink); color: #ffffff; box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, .3); transition: opacity .15s ease; }
+#more:hover { opacity: .86; }
+#more:active { opacity: .7; }
+#more[hidden] { display: none; }
+.note { color: var(--muted); font-size: 13px; max-width: 65ch; margin: 0; }
+footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: grid; gap: 8px; justify-items: start; }
+
+/* ปุ่มตะกร้าลอยมุมขวาล่าง เว้นขอบล่างของ iPhone */
+#cartbtn { position: fixed; z-index: 3; right: max(16px, env(safe-area-inset-right)); bottom: calc(16px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 8px; min-height: 56px; padding: 0 12px 0 18px; border: 0; border-radius: 28px; background: var(--ink); color: #ffffff; font: 700 16px var(--font); box-shadow: 0 10px 28px rgba(13, 42, 34, .35), inset 0 1px 0 rgba(255, 255, 255, .3); }
+#cartbtn[hidden] { display: none; }
+#cartbtn svg { width: 22px; height: 22px; }
+#cartn { min-width: 32px; height: 32px; padding: 0 8px; border-radius: 16px; background: #ffffff; color: var(--ink); display: grid; place-items: center; }
+#toast { position: fixed; z-index: 20; left: 50%; translate: -50% 0; bottom: calc(84px + env(safe-area-inset-bottom)); max-width: calc(100% - 32px); padding: 10px 16px; border-radius: 16px; background: var(--ink); color: #ffffff; font-size: 14px; font-weight: 700; box-shadow: var(--shadow); pointer-events: none; transition: opacity .2s ease; }
+#toast:empty { opacity: 0; }
+.sheet-open #toast { bottom: auto; top: calc(12px + env(safe-area-inset-top)); }   /* ตอนเปิดแผ่น ย้ายขึ้นบนไม่ให้บังยอดรวม */
+
+/* แผ่นเลื่อนขึ้นจากล่าง (ตะกร้า / คัดลอกเอง) */
+.dlg { position: fixed; inset: 0; z-index: 10; display: flex; align-items: flex-end; justify-content: center; background: rgba(13, 42, 34, .38); }
+.dlg[hidden] { display: none; }
+.sheet { width: 100%; max-width: 640px; max-height: 88dvh; display: grid; grid-template-rows: auto 1fr auto; border-radius: 24px 24px 0 0; background: rgba(255, 255, 255, .97); box-shadow: 0 -8px 32px rgba(13, 42, 34, .2); padding: 8px max(16px, env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); animation: up .22s ease-out; }
+@keyframes up { from { translate: 0 40px; opacity: 0; } }
+.sh-hd { display: flex; align-items: center; gap: 8px; padding: 6px 0 8px; }
+.sh-hd h2 { flex: 1; margin: 0; font: 700 22px/1.2 var(--font); }
+.sh-hd h2:focus-visible { outline-offset: 4px; }
+.x { width: 44px; height: 44px; border: 0; border-radius: 14px; background: rgba(13, 42, 34, .08); color: var(--ink); font: 700 24px/1 var(--font); }
+.sh-body { overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 0; align-content: start; min-height: 0; }
+.ln { display: grid; gap: 6px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.ln b { font-weight: 700; overflow-wrap: anywhere; }
+.ln-a { display: flex; align-items: center; gap: 8px; }
+.ln-a .sum { margin-left: auto; font-size: 18px; }
+.ln-a .del { min-height: 44px; padding: 0 12px; border: 0; border-radius: 14px; background: transparent; color: var(--crit); font: 700 14px var(--font); }
+.empty { padding: 24px 0; color: var(--muted); text-align: center; }
+.tot { border-top: 2px solid var(--ink); padding-top: 8px; display: grid; gap: 8px; }
+.tot table { margin: 0; font-size: 15px; }
+.tot td { font-size: 17px; }
+.tot tr:first-child th, .tot tr:first-child td { border-top: 0; }
+.tot .lmc { color: color-mix(in srgb, var(--lm) 80%, #000000); } .tot .spc { color: color-mix(in srgb, var(--sp) 80%, #000000); }
+.sh-act { display: flex; gap: 8px; }
+.sh-act button { flex: 1; min-height: 52px; border-radius: 16px; font: 700 16px var(--font); }
+.primary { border: 0; background: var(--ink); color: #ffffff; }
+.sh-act .ghost.warn { color: var(--crit); }
+#copy-ta { width: 100%; min-height: 220px; margin-bottom: 8px; padding: 12px; font: 400 15px/1.5 var(--font); color: var(--ink); border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; }
+/* ตัวเลขวิ่งถูกปิดในสคริปต์เมื่อเครื่องตั้งลดการเคลื่อนไหว (ตัวแปร calm) */
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="t">
+    <img class="brand" src="icons/logo.png" alt="Kaen ร้านยาแก่นนครฟาร์มา" width="735" height="350">
+    <h1>เช็คราคายาและ GP</h1>
+    <p>ข้อมูลราคา ณ 12 ธ.ค. 2569 เวลา 21:01 น.</p>
+  </div>
+  <div class="rates">
+    <label class="rate glass"><span>LINE MAN<small>ค่า GP</small></span><i><input id="gp-lm" type="number" min="0" max="90" step="0.1" inputmode="decimal">%</i></label>
+    <label class="rate sp glass"><span>Shopee<small>ค่า GP</small></span><i><input id="gp-sp" type="number" min="0" max="90" step="0.1" inputmode="decimal">%</i></label>
+  </div>
+  <div class="round glass" role="radiogroup" aria-labelledby="round-l">
+    <span id="round-l">ปัดราคา<small>ในแอป</small></span>
+    <div class="seg">
+      <label><input type="radio" name="round" value="int">บาทเต็ม</label>
+      <label><input type="radio" name="round" value="9">ลงท้าย 9</label>
+      <label><input type="radio" name="round" value="5">ทีละ 5</label>
+    </div>
+  </div>
+  <label class="tele glass"><input id="tele" type="checkbox"><span>ร้านเปิด Telepharmacy แล้ว<small>โชว์ราคาแอปของยาอันตรายและยาบรรจุเสร็จ</small></span></label>
+</div></header>
+<div class="bar"><div class="wrap"><div class="panel glass">
+  <label class="search" for="q">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg>
+    <span>ค้นหา</span>
+    <input id="q" type="search" placeholder="ชื่อ รหัส บาร์โค้ด หรือตัวยา" autocomplete="off">
+  </label>
+  <nav id="az" aria-label="ไปที่หมวดตัวอักษร"></nav>
+  <div id="chips" role="group" aria-label="กรองรายการ">
+    <button type="button" data-f="all" aria-pressed="true">ทั้งหมด</button>
+    <button type="button" data-f="fav" aria-pressed="false">★ รายการโปรด</button>
+    <button type="button" data-f="online" aria-pressed="false">ลงแอปได้</button>
+    <button type="button" data-f="store" aria-pressed="false">หน้าร้านเท่านั้น</button>
+    <button type="button" data-f="unk" aria-pressed="false">ยังไม่ระบุ</button>
+  </div>
+</div></div></div>
+<main class="wrap">
+  <div id="count" aria-live="polite">กำลังโหลดข้อมูล…</div>
+  <div id="list"></div>
+  <button id="more" type="button" hidden>แสดงเพิ่ม</button>
+</main>
+<footer class="wrap">
+  <p class="note">ราคาในแอป = ราคาหน้าร้าน ÷ (1 − GP) แล้วปัดขึ้นตามแบบที่เลือก (บาทเต็ม / ลงท้าย 9 / ทีละ 5) จึงได้รับเงินไม่น้อยกว่าราคาหน้าร้านหลังหัก GP เสมอ ทุนใช้ราคาทุนล่าสุด (ถ้าไม่มีใช้ทุนเฉลี่ย) กำไร % คิดจากราคาขาย</p>
+  <p class="note">ยาอันตรายและยาควบคุมพิเศษขายได้เฉพาะหน้าร้าน จึงไม่แสดงราคาในแอป ถ้าประเภทไม่ถูก แก้ได้ในปุ่ม “รายละเอียด” ของรายการนั้น แล้วกดปุ่มด้านล่างเพื่อคัดลอกส่งให้ทีมแก้ข้อมูล</p>
+  <button id="fix-copy" class="ghost" type="button">คัดลอกรายการที่แก้ประเภท</button>
+  <p class="note"><strong>ใช้เป็นไอคอนบน iPhone:</strong> เปิดลิงก์หน้านี้ใน Safari แล้วกดปุ่มแชร์ เลือก “เพิ่มไปยังหน้าจอโฮม” ตั้งชื่อ เช่น “ราคายา” แล้วกดเพิ่ม</p>
+</footer>
+<button id="cartbtn" type="button" hidden aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 10.2a1 1 0 0 0 1 .8h8.9a1 1 0 0 0 1-.8L20 8H6.2"></path><circle cx="9.5" cy="19" r="1.5"></circle><circle cx="17" cy="19" r="1.5"></circle></svg>
+  ตะกร้า <span id="cartn">0</span>
+</button>
+<div id="cart" class="dlg" role="dialog" aria-modal="true" aria-labelledby="cart-h" hidden>
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="cart-h" tabindex="-1">ตะกร้า</h2><button type="button" class="x" data-close aria-label="ปิดตะกร้า">×</button></div>
+    <div id="cart-list" class="sh-body"></div>
+    <div class="tot">
+      <div id="cart-sum"></div>
+      <div class="sh-act"><button id="cart-copy" type="button" class="primary">คัดลอกสรุป</button><button id="cart-clear" type="button" class="ghost warn">ล้างตะกร้า</button></div>
+    </div>
+  </div>
+</div>
+<div id="copy" class="dlg" role="dialog" aria-modal="true" aria-labelledby="copy-h" hidden>
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="copy-h" tabindex="-1">คัดลอกเอง</h2><button type="button" class="x" data-close aria-label="ปิด">×</button></div>
+    <div class="sh-body"><p class="note">เครื่องนี้ไม่ให้คัดลอกอัตโนมัติ ข้อความถูกเลือกไว้แล้ว กดค้างที่ข้อความแล้วเลือก “คัดลอก”</p><textarea id="copy-ta" readonly aria-labelledby="copy-h"></textarea></div>
+    <div></div>
+  </div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const PAGE = 60, DEF = { lm: 32.1, sp: 20 };   // LINE MAN ตาม bungmus.blogspot.com/2025/02/gp-delivery.html, Shopee 20% ตามที่ร้านโดนจริง
+// ประเภทยา (จาก cat.json = {รหัส: [ตัวอักษร, ตัวยาสำคัญ]}) online: true = ลงแอปได้, false = หน้าร้านเท่านั้น, null = ยังไม่รู้ ให้เตือนก่อนลงแอป
+// ยาอันตราย/ยาบรรจุเสร็จ ส่งนอกร้านได้เฉพาะผ่าน Telepharmacy (ประกาศ สธ. มีผล 22 มิ.ย. 2569) จึงลงแอปได้เมื่อร้านเปิดสวิตช์ Telepharmacy
+// ยาแผนโบราณ/สมุนไพร อยู่ใต้ พ.ร.บ.ผลิตภัณฑ์สมุนไพร 2562 ยังไม่ชัดเรื่องขายออนไลน์ ให้เตือนก่อนลงแอป
+let tele = false;
+try { tele = localStorage.getItem('tele') === '1'; } catch (e) {}
+const CAT = {
+  H: { label: 'ยาสามัญประจำบ้าน', online: true },
+  O: { label: 'ยาบรรจุเสร็จ', get online() { return tele; }, why: 'ต้องผ่าน Telepharmacy' },
+  D: { label: 'ยาอันตราย', get online() { return tele; }, why: 'ต้องผ่าน Telepharmacy' },
+  S: { label: 'ยาควบคุมพิเศษ', online: false, why: 'ต้องมีใบสั่งยา' },
+  T: { label: 'ยาแผนโบราณ', online: null },
+  N: { label: 'ไม่ใช่ยา', online: true },
+  '?': { label: 'ยังไม่ระบุประเภท', online: null },
+};
+const FILTERS = { all: 'ทั้งหมด', fav: 'รายการโปรด', online: 'ลงแอปได้', store: 'หน้าร้านเท่านั้น', unk: 'ยังไม่ระบุประเภท' };
+const $ = id => document.getElementById(id);
+const baht = n => n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const short = n => n.toLocaleString('th-TH', { maximumFractionDigits: 2 });   // ราคาเด่น: ไม่แสดง .00
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const r2 = n => Math.round(n * 100) / 100;   // ราคารวม: ตัดเศษทศนิยมลอยของ float เช่น 0.1 × 3
+// localStorage อาจใช้ไม่ได้ (โหมดส่วนตัว / ถูกบล็อก) ทุกจุดจึงห่อ try/catch
+const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); } catch (e) {} };
+
+// ปัดราคาขึ้นแบบสวย: int = บาทเต็ม, 9 = ตัวที่ลงท้ายด้วย 9 ตัวแรกที่ไม่ต่ำกว่า, 5 = ทีละ 5 บาท
+function niceUp(x, mode) {
+  const n = Math.ceil(x - 1e-9);   // −1e-9 กัน 70/0.7 = 100.00000000000001 ปัดเป็น 101
+  return mode === '9' ? n + (19 - n % 10) % 10 : mode === '5' ? Math.ceil(n / 5) * 5 : n;
+}
+// g = อัตรา GP (0–1). app = ราคาที่ต้องตั้งในแอป, net = เงินที่ได้รับ, same = ได้รับถ้าขายราคาหน้าร้าน
+function gpCalc(price, g, mode = 'int') {
+  let app = niceUp(price / (1 - g), mode);
+  while (app * (1 - g) < price - 1e-9) app++;   // กันพลาด: ได้รับหลังหัก GP ต้องไม่ต่ำกว่าราคาหน้าร้าน
+  return { app, fee: app * g, net: app * (1 - g), same: price * (1 - g) };
+}
+// หมวดตัวอักษรของชื่อ: ตัวเลข/สัญลักษณ์ = 0-9, สระนำหน้า (เ แ โ ใ ไ) ใช้พยัญชนะตัวถัดไป ตามลำดับพจนานุกรมไทย
+function letterOf(name) {
+  const s = name.trim().toUpperCase(), ch = /^[เแโใไ]/.test(s) ? s[1] : s[0];
+  return /[A-Zก-ฮ]/.test(ch || '') ? ch : '0-9';
+}
+console.assert(gpCalc(100, 0.321).app === 148 && gpCalc(70, 0.3).app === 100 && Math.abs(gpCalc(100, 0.3).same - 70) < 1e-9, 'gpCalc');
+console.assert(niceUp(141, '9') === 149 && niceUp(150, '9') === 159 && niceUp(9, '9') === 9 && niceUp(140.2, '9') === 149, 'niceUp 9');
+console.assert(niceUp(141, '5') === 145 && niceUp(150, '5') === 150 && niceUp(100.00000000000001, '5') === 100 && niceUp(3.2, 'int') === 4, 'niceUp 5/int');
+console.assert(gpCalc(100, 0.321, '9').app === 149 && gpCalc(100, 0.321, '5').app === 150 && gpCalc(70, 0.3, '9').app === 109, 'gpCalc round');
+console.assert([0.5, 3, 12.5, 60, 99, 100, 1234.75].every(p => [0, 0.2, 0.321, 0.5].every(g => ['int', '9', '5'].every(m => gpCalc(p, g, m).net >= p - 1e-9))), 'net ≥ shop');
+console.assert(letterOf('โอคุชิ') === 'อ' && letterOf('3M') === '0-9' && letterOf(' pobalin') === 'P', 'letterOf');
+
+let items = [], hay = [], first = {}, start = 0, letter = null, shown = PAGE, rate = { ...DEF }, filter = 'all', cats = {};
+const byCode = new Map(), idxOf = new Map(), qty = {};   // qty = จำนวนต่อการ์ด เก็บในหน่วยความจำเท่านั้น
+try { Object.assign(rate, JSON.parse(localStorage.getItem('gpRates') || '{}')); } catch (e) {}
+let round = 'int';
+try { const m = localStorage.getItem('roundMode'); if (['int', '9', '5'].includes(m)) round = m; } catch (e) {}
+// ค่าที่เก็บไว้อาจเสีย/ถูกแก้มือ กรองให้เหลือแต่รูปแบบที่ถูก
+const objOf = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+const favs = new Set([].concat(load('favs', [])).filter(c => typeof c === 'string'));
+const over = Object.fromEntries(Object.entries(objOf(load('catOverrides', {}))).filter(([, l]) => l in CAT));
+const cart = Object.fromEntries(Object.entries(objOf(load('cart', {}))).filter(([, n]) => Number.isInteger(n) && n > 0));
+
+const baseCat = code => { const c = cats[code]; return Array.isArray(c) && c[0] in CAT ? c[0] : '?'; };
+const catOf = code => over[code] || baseCat(code);   // ที่ผู้ใช้แก้เองทับข้อมูลจาก cat.json
+const ingOf = code => { const c = cats[code]; return Array.isArray(c) && c[1] ? String(c[1]) : ''; };
+const hayOf = x => (x[1] + ' ' + x[0] + ' ' + x[5] + ' ' + CAT[catOf(x[0])].label + ' ' + ingOf(x[0])).toLowerCase();
+const pass = x => filter === 'all' ? true : filter === 'fav' ? favs.has(x[0]) : filter === 'unk' ? catOf(x[0]) === '?' : CAT[catOf(x[0])].online === (filter === 'online');
+const appOf = (price, k) => gpCalc(price, rate[k] / 100, round).app;
+
+// ป้ายราคา 3 ช่อง (หรือ หน้าร้าน + แผงห้ามลงแอป) q > 1 แสดงราคารวม
+function tags(x, q) {
+  const price = x[4], tot = v => r2(v * q), note = q > 1 ? `<small>× ${q}</small>` : '';
+  const t = (cls, label, v) => `<div class="tag ${cls}"><span>${label}</span><b data-v="${v}">฿${short(v)}</b>${note}</div>`;
+  const shop = t('shop', 'หน้าร้าน', tot(price));
+  const c0 = CAT[catOf(x[0])];
+  if (c0.online === false) return shop + `<div class="tag off"><span>ขายหน้าร้านเท่านั้น</span><small>ลงแอปไม่ได้ · ${c0.why || ''}</small></div>`;
+  return shop + t('lm', 'LINE MAN', tot(appOf(price, 'lm'))) + t('sp', 'Shopee', tot(appOf(price, 'sp')));
+}
+function card(x) {
+  const [code, name, unit, cost, price, bc] = x, k = catOf(code), c = CAT[k], ing = ingOf(code), fav = favs.has(code);
+  const badge = `<span class="cat c${k === '?' ? 'Q' : k}">${c.online === null ? `⚠ ${c.label} · ตรวจก่อนลงแอป` : c.why && c.online ? `${c.label} · ส่งผ่าน Telepharmacy เท่านั้น` : c.label}</span>`;
+  const head = `<div class="hd"><div><h2>${esc(name)}</h2><p class="meta">ต่อ ${esc(unit)} · ${esc(code)}${bc ? ' · ' + esc(bc) : ''}</p>
+    <p class="cats">${badge}${ing ? `<span class="meta">${esc(ing)}</span>` : ''}</p></div>
+    <button type="button" class="fav" data-act="fav" aria-pressed="${fav}" aria-label="รายการโปรด ${esc(name)}">${fav ? '★' : '☆'}</button></div>`;
+  // ช่องแก้ประเภทสร้างตอนเปิดรายละเอียด (data-fix) เพื่อให้การ์ดหลายร้อยใบเบา
+  const fix = '<div class="catfix" data-fix></div>';
+  if (!price) return `<article class="it glass" data-code="${esc(code)}">${head}<details><summary><span>ยังไม่ได้ตั้งราคาขาย</span><span class="more">ประเภทยา</span></summary>${fix}</details></article>`;
+  const profit = price - cost, pct = profit / price * 100, q = qty[code] || 1;
+  const tag = !cost ? 'ไม่มีทุนในระบบ' : `<strong class="${profit < 0 ? 'neg' : ''}">${profit < 0 ? 'ขาดทุน' : 'กำไร'} ${pct.toFixed(1)}%</strong>`;
+  const gain = v => cost ? `<span class="${v - cost < 0 ? 'neg' : ''}">${v - cost < 0 ? 'ขาดทุน ' : ''}฿${baht(Math.abs(v - cost))}</span>` : '–';
+  let table;
+  if (c.online === false) {
+    table = `<table><tbody><tr><th scope="row">ขายหน้าร้าน</th><td>฿${baht(price)}</td></tr><tr><th scope="row">กำไร</th><td>${gain(price)}</td></tr>
+      <tr class="sep"><th scope="row" colspan="2">${c.label} ${c.why} จึงไม่คำนวณราคาแอป</th></tr></tbody></table>`;
+  } else {
+    const lm = gpCalc(price, rate.lm / 100, round), sp = gpCalc(price, rate.sp / 100, round);
+    const money = f => r => '฿' + baht(f(r));
+    const row = (h, f) => `<tr><th scope="row">${h}</th><td>${f(lm)}</td><td>${f(sp)}</td></tr>`;
+    table = `<table>
+        <thead><tr><th scope="col">ตั้งราคาในแอป</th><th scope="col" class="lm">LINE MAN ${rate.lm}%</th><th scope="col" class="sp">Shopee ${rate.sp}%</th></tr></thead>
+        <tbody>${row('หัก GP', money(r => r.fee))}${row('ได้รับ', money(r => r.net))}${row('กำไร', r => gain(r.net))}
+        <tr class="sep"><th scope="row" colspan="3">ถ้าขายในแอปด้วยราคาหน้าร้าน ฿${short(price)}</th></tr>
+        ${row('ได้รับ', money(r => r.same))}${row('กำไร', r => gain(r.same))}</tbody>
+      </table>`;
+  }
+  return `<article class="it glass" data-code="${esc(code)}">${head}
+    <div class="tags${c.online === false ? ' solo' : ''}">${tags(x, q)}</div>
+    <div class="act"><div class="step" role="group" aria-label="จำนวน"><button type="button" data-act="dec" aria-label="ลดจำนวน">−</button><span class="qv" aria-live="polite">${q}</span><button type="button" data-act="inc" aria-label="เพิ่มจำนวน">+</button></div>
+      <button type="button" class="add" data-act="add" aria-label="ใส่ตะกร้า ${esc(name)}">+ ใส่ตะกร้า</button></div>
+    <details><summary><span>ทุน <strong>${cost ? '฿' + baht(cost) : '–'}</strong></span><span>${tag}</span><span class="more">รายละเอียด</span></summary>
+      ${table}${fix}
+    </details>
+  </article>`;
+}
+function fillFix(box, code) {
+  const k = catOf(code);
+  box.innerHTML = `<label for="fx-${esc(code)}">ประเภทยา${over[code] ? ' (แก้เองแล้ว)' : ''}</label><select id="fx-${esc(code)}" data-act="cat">`
+    + Object.keys(CAT).map(l => `<option value="${esc(l)}"${l === k ? ' selected' : ''}>${CAT[l].label}</option>`).join('') + '</select>';
+}
+// ตัวเลขราคาวิ่งขึ้นจาก 0 ตอนการ์ดเลื่อนเข้าจอ เพื่อดึงสายตาไปที่ราคา ข้อความใน HTML เป็นค่าจริงอยู่แล้ว ถ้าไม่มีเฟรมวิ่งก็ยังอ่านได้ถูก
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function roll(el) {
+  const to = +el.dataset.v, D = 550; let t0;
+  requestAnimationFrame(function step(t) {
+    if (!el.isConnected) return;
+    t0 ??= t; const k = Math.min(1, (t - t0) / D);
+    el.textContent = '฿' + short(k < 1 ? Math.round(to * (1 - (1 - k) ** 3)) : to);
+    if (k < 1) requestAnimationFrame(step);
+  });
+}
+const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { seen.unobserve(e.target); roll(e.target); } }));
+function render(animate = true) {
+  const words = $('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+  let found = words.length ? items.filter((_, i) => words.every(w => hay[i].includes(w))) : items.slice(start);
+  if (filter !== 'all') found = found.filter(pass);
+  $('list').innerHTML = found.slice(0, shown).map(card).join('');
+  const n = found.length.toLocaleString('th-TH'), f = filter === 'all' ? '' : ` · กรอง: ${FILTERS[filter]}`;
+  $('count').textContent = !found.length ? (filter === 'fav' && !favs.size ? 'ยังไม่มีรายการโปรด กด ☆ ที่การ์ดเพื่อเพิ่ม'
+      : filter !== 'all' ? `ไม่พบสินค้าในตัวกรอง “${FILTERS[filter]}” ลองกด “ทั้งหมด”` : 'ไม่พบสินค้า ลองพิมพ์ชื่อให้สั้นลงหรือค้นด้วยรหัส')
+    : words.length ? `พบ ${n} รายการ เรียงตามตัวอักษร${f}`
+    : letter ? `เริ่มที่หมวด ${letter} เหลืออีก ${n} รายการถึงท้ายรายการ${f}`
+    : `ทั้งหมด ${n} รายการ เรียงตามตัวอักษร${f}`;
+  $('more').hidden = found.length <= shown;
+  $('more').textContent = `แสดงเพิ่มอีก ${Math.min(PAGE, found.length - shown)} รายการ`;
+  seen.disconnect();
+  if (animate && !calm.matches) for (const b of $('list').querySelectorAll('b[data-v]')) seen.observe(b);
+  for (const b of $('az').children) b.setAttribute('aria-pressed', !words.length && b.dataset.k === letter);
+  for (const b of $('chips').children) b.setAttribute('aria-pressed', b.dataset.f === filter);
+}
+$('q').addEventListener('input', () => { shown = PAGE; start = 0; letter = null; render(false); });   // ไม่วิ่งตัวเลขตอนพิมพ์ค้นหา จะได้ไม่กะพริบทุกตัวอักษร
+$('more').addEventListener('click', () => { shown += PAGE; render(); });
+$('az').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  letter = b.dataset.k; start = first[letter]; shown = PAGE; $('q').value = '';
+  render(); $('count').scrollIntoView();
+});
+// ตัวกรองใช้ร่วมกับคำค้นและหมวดตัวอักษรได้
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f; shown = PAGE; render(false);
+});
+
+// toast แจ้งผลสั้น ๆ (แทน alert ที่ใช้ไม่ได้ในหน้านี้)
+let toastT;
+function toast(msg) { const t = $('toast'); t.textContent = msg; clearTimeout(toastT); toastT = setTimeout(() => { t.textContent = ''; }, 2600); }
+// คัดลอก: ต้องเรียกจาก handler ของการกดโดยตรง ถ้าเครื่องไม่ยอมให้ เปิดกล่องข้อความให้กดค้างคัดลอกเอง
+async function copyText(text, okMsg) {
+  try { await navigator.clipboard.writeText(text); toast(okMsg); return; } catch (e) {}
+  $('copy-ta').value = text; openD($('copy')); $('copy-ta').focus(); $('copy-ta').select();
+}
+
+// แผ่นเลื่อน (dialog) แบบซ้อนได้: เปิดแล้วทำส่วนอื่น inert คืนโฟกัสเมื่อปิด กด Esc ปิดแผ่นบนสุด
+const stack = [], bg = () => [document.querySelector('header'), document.querySelector('.bar'), document.querySelector('main'), document.querySelector('footer'), $('cartbtn')];
+function openD(d) {
+  if (!d.hidden) return;
+  stack.push({ d, back: document.activeElement });
+  for (const el of stack.length > 1 ? [stack[stack.length - 2].d] : bg()) el.inert = true;
+  document.documentElement.style.overflow = 'hidden'; document.documentElement.classList.add('sheet-open');
+  d.hidden = false; d.querySelector('h2').focus();
+}
+function closeD() {
+  const top = stack.pop(); if (!top) return;
+  top.d.hidden = true;
+  for (const el of stack.length ? [stack[stack.length - 1].d] : bg()) el.inert = false;
+  if (!stack.length) { document.documentElement.style.overflow = ''; document.documentElement.classList.remove('sheet-open'); }
+  if (top.back && top.back.isConnected) top.back.focus();
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && stack.length) { e.preventDefault(); closeD(); } });
+for (const d of document.querySelectorAll('.dlg')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) closeD(); });
+
+// ตะกร้า
+const saveCart = () => save('cart', cart);
+function cartLines() { return Object.keys(cart).map(c => [byCode.get(c), cart[c]]).filter(([x]) => x && x[4]); }
+function renderCart() {
+  const lines = cartLines(), units = lines.reduce((s, [, q]) => s + q, 0);
+  $('cartbtn').hidden = !units; $('cartn').textContent = units;
+  $('cartbtn').setAttribute('aria-label', `เปิดตะกร้า ${units} ชิ้น`);
+  if ($('cart').hidden) return;
+  $('cart-h').textContent = units ? `ตะกร้า · ${lines.length} รายการ ${units} ชิ้น` : 'ตะกร้า';
+  $('cart-list').innerHTML = !lines.length ? '<p class="empty">ยังไม่มีสินค้าในตะกร้า</p>' : lines.map(([x, q]) => {
+    const off = CAT[catOf(x[0])].online === false;
+    return `<div class="ln" data-code="${esc(x[0])}"><div><b>${esc(x[1])}</b><p class="meta">฿${short(x[4])} ต่อ ${esc(x[2])}${off ? ' · หน้าร้านเท่านั้น' : ''}</p></div>
+      <div class="ln-a"><div class="step" role="group" aria-label="จำนวน ${esc(x[1])}"><button type="button" data-act="dec" aria-label="ลดจำนวน">−</button><span class="qv">${q}</span><button type="button" data-act="inc" aria-label="เพิ่มจำนวน">+</button></div>
+      <b class="sum">฿${short(r2(x[4] * q))}</b><button type="button" class="del" data-act="del" aria-label="ลบ ${esc(x[1])} ออกจากตะกร้า">ลบ</button></div></div>`;
+  }).join('');
+  const t = totals(lines);
+  $('cart-sum').innerHTML = !lines.length ? '' : `<table><tbody>
+    <tr><th scope="row">หน้าร้าน</th><td>฿${baht(t.shop)}</td></tr>
+    <tr><th scope="row">ทุน / กำไรหน้าร้าน</th><td>฿${baht(t.cost)} / <span class="${t.profit < 0 ? 'neg' : ''}">฿${baht(t.profit)}</span></td></tr>
+    ${t.off < lines.length ? `<tr><th scope="row" class="lmc">LINE MAN ${rate.lm}%</th><td class="lmc">฿${baht(t.lm)}</td></tr>
+    <tr><th scope="row" class="spc">Shopee ${rate.sp}%</th><td class="spc">฿${baht(t.sp)}</td></tr>`
+      : '<tr><th scope="row">LINE MAN / Shopee</th><td>ลงแอปไม่ได้ทุกรายการ</td></tr>'}</tbody></table>
+    ${t.off ? `<p class="note">ราคาในแอปไม่รวม ${t.off} รายการที่ขายหน้าร้านเท่านั้น</p>` : ''}
+    ${t.unk ? `<p class="note">มี ${t.unk} รายการยังไม่ระบุประเภท ตรวจก่อนลงแอป</p>` : ''}
+    ${t.noCost ? `<p class="note">กำไรไม่รวม ${t.noCost} รายการที่ไม่มีทุนในระบบ</p>` : ''}`;
+  clearArm();
+}
+function totals(lines) {
+  const t = { shop: 0, cost: 0, profit: 0, lm: 0, sp: 0, off: 0, unk: 0, noCost: 0 };
+  for (const [x, q] of lines) {
+    const [code, , , cost, price] = x, on = CAT[catOf(code)].online;
+    t.shop += price * q;
+    if (cost) { t.cost += cost * q; t.profit += (price - cost) * q; } else t.noCost++;
+    if (on === false) { t.off++; continue; }
+    if (on === null) t.unk++;
+    t.lm += appOf(price, 'lm') * q; t.sp += appOf(price, 'sp') * q;
+  }
+  return t;
+}
+// ข้อความสรุปสำหรับวางใน LINE: ไม่ใส่ทุน/กำไร เพราะอาจส่งต่อให้ลูกค้า
+function summaryText() {
+  const lines = cartLines(), t = totals(lines);
+  const d = new Date().toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' });
+  const out = [`สรุปรายการ (${d})`];
+  lines.forEach(([x, q], i) => out.push(`${i + 1}. ${x[1]} × ${q} ${x[2]} = ฿${short(r2(x[4] * q))}${CAT[catOf(x[0])].online === false ? ' (หน้าร้านเท่านั้น)' : ''}`));
+  out.push('', `รวมหน้าร้าน ฿${baht(t.shop)}`);
+  if (t.off < lines.length) out.push(`LINE MAN ฿${baht(t.lm)}`, `Shopee ฿${baht(t.sp)}`);
+  if (t.off) out.push(`* ราคาในแอปไม่รวม ${t.off} รายการที่ขายหน้าร้านเท่านั้น`);
+  return out.join('\n');
+}
+let armT;
+function clearArm() { clearTimeout(armT); const b = $('cart-clear'); delete b.dataset.arm; b.textContent = 'ล้างตะกร้า'; }
+$('cartbtn').addEventListener('click', () => { openD($('cart')); renderCart(); $('cart-h').focus(); });
+$('cart-list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const code = b.closest('[data-code]').dataset.code, act = b.dataset.act;
+  if (act === 'del') delete cart[code];
+  else cart[code] = Math.min(999, Math.max(1, cart[code] + (act === 'inc' ? 1 : -1)));
+  saveCart(); renderCart();
+  // innerHTML ถูกสร้างใหม่ คืนโฟกัสให้ปุ่มเดิม ถ้าลบไปแล้วให้หัวแผ่น
+  const f = act !== 'del' && $('cart-list').querySelector(`[data-code="${CSS.escape(code)}"] [data-act="${act}"]`);
+  (f || $('cart-h')).focus();
+  if (act === 'del') toast('ลบออกจากตะกร้าแล้ว');
+});
+$('cart-copy').addEventListener('click', () => { if (!cartLines().length) return toast('ตะกร้ายังว่าง'); copyText(summaryText(), 'คัดลอกสรุปแล้ว วางใน LINE ได้เลย'); });
+// ล้างตะกร้า: ไม่มี confirm ให้ใช้ จึงต้องแตะซ้ำภายใน 3 วินาที
+$('cart-clear').addEventListener('click', e => {
+  const b = e.currentTarget;
+  if (!cartLines().length) return toast('ตะกร้ายังว่าง');
+  if (!b.dataset.arm) { b.dataset.arm = 1; b.textContent = 'แตะอีกครั้งเพื่อล้าง'; armT = setTimeout(clearArm, 3000); return; }
+  for (const k in cart) delete cart[k];
+  saveCart(); renderCart(); $('cart-h').focus(); toast('ล้างตะกร้าแล้ว');
+});
+
+// การ์ด: ใช้ event delegation ที่ #list ที่เดียว ใช้ได้กับการ render ใหม่ทุกแบบ
+$('list').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const art = b.closest('article'), code = art.dataset.code, x = byCode.get(code), act = b.dataset.act;
+  if (act === 'fav') {
+    const on = !favs.has(code); on ? favs.add(code) : favs.delete(code);
+    b.setAttribute('aria-pressed', on); b.textContent = on ? '★' : '☆';
+    save('favs', [...favs]); toast(on ? 'เพิ่มในรายการโปรดแล้ว' : 'เอาออกจากรายการโปรดแล้ว');
+  } else if (act === 'dec' || act === 'inc') {
+    const q = Math.min(999, Math.max(1, (qty[code] || 1) + (act === 'inc' ? 1 : -1)));
+    if (q === 1) delete qty[code]; else qty[code] = q;
+    art.querySelector('.qv').textContent = q; art.querySelector('.tags').innerHTML = tags(x, q);   // อัปเดตเฉพาะส่วน โฟกัสอยู่ที่ปุ่มเดิม
+  } else if (act === 'add') {
+    const q = qty[code] || 1;
+    cart[code] = Math.min(999, (cart[code] || 0) + q); saveCart(); renderCart();
+    toast(`ใส่ตะกร้าแล้ว ${q} ${x[2]} · ในตะกร้ามี ${cart[code]}`);
+  }
+});
+$('list').addEventListener('toggle', e => {   // toggle ไม่ bubble จึงฟังแบบ capture
+  const box = e.target.open && e.target.querySelector('[data-fix]');
+  if (box && !box.firstChild) fillFix(box, e.target.closest('article').dataset.code);
+}, true);
+$('list').addEventListener('change', e => {
+  if (e.target.dataset.act !== 'cat') return;
+  const art = e.target.closest('article'), code = art.dataset.code, l = e.target.value;
+  if (l === baseCat(code)) delete over[code]; else over[code] = l;
+  save('catOverrides', over); hay[idxOf.get(code)] = hayOf(byCode.get(code)); fixCount();
+  // วาดการ์ดใบนี้ใหม่ (ป้าย/ราคาแอปเปลี่ยน) แต่ไม่ render ทั้งรายการ เพื่อไม่ให้การ์ดหายไปจากใต้นิ้ว
+  art.outerHTML = card(byCode.get(code));
+  const nu = $('list').querySelector(`article[data-code="${CSS.escape(code)}"]`), d = nu.querySelector('details');
+  fillFix(d.querySelector('[data-fix]'), code); d.open = true; d.querySelector('select').focus();
+  renderCart(); toast(`เปลี่ยนเป็น ${CAT[l].label} แล้ว`);
+});
+function fixCount() { const n = Object.keys(over).length; $('fix-copy').textContent = `คัดลอกรายการที่แก้ประเภท${n ? ` (${n})` : ''}`; }
+$('fix-copy').addEventListener('click', () => {
+  const codes = Object.keys(over); if (!codes.length) return toast('ยังไม่มีรายการที่แก้ประเภท');
+  copyText(codes.map(c => `${c}\t${byCode.get(c)?.[1] ?? ''}\t${over[c]}`).join('\n'), `คัดลอก ${codes.length} รายการแล้ว ส่งให้ทีมได้เลย`);
+});
+
+for (const k of ['lm', 'sp']) {
+  const el = $('gp-' + k);
+  el.value = rate[k];
+  el.addEventListener('input', () => {
+    const v = parseFloat(el.value);
+    rate[k] = v >= 0 && v <= 90 ? v : DEF[k];   // ค่าว่างหรือเกินช่วง ใช้ค่าเริ่มต้น
+    try { localStorage.setItem('gpRates', JSON.stringify(rate)); } catch (e) {}
+    render(); renderCart();
+  });
+}
+for (const r of document.querySelectorAll('input[name="round"]')) {
+  r.checked = r.value === round;
+  r.addEventListener('change', () => { round = r.value; save('roundMode', round); render(); renderCart(); });
+}
+$('tele').checked = tele;
+$('tele').addEventListener('change', e => { tele = e.target.checked; try { localStorage.setItem('tele', tele ? '1' : '0'); } catch (er) {} hay = items.map(hayOf); render(); renderCart(); });
+fixCount();
+// window.DATA / window.CATS มีเฉพาะในไฟล์เดี่ยวที่ฝังข้อมูลไว้ (เปิดจากไฟล์ในโทรศัพท์ได้โดยไม่ต้อง fetch)
+const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+Promise.all([
+  window.DATA ? Promise.resolve(window.DATA) : getJSON('data.json'),
+  (window.CATS ? Promise.resolve(window.CATS) : getJSON('cat.json')).catch(() => ({})),   // ไม่มีไฟล์ประเภท = ทุกรายการเป็น '?'
+]).then(([d, c]) => {
+  cats = objOf(c);
+  // เรียงตามหมวดก่อน (0-9, A–Z, ก–ฮ) แล้วตามชื่อ เพื่อให้แต่ละหมวดอยู่ติดกันและปุ่มตัวอักษรกระโดดได้ตรง
+  const rank = k => k === '0-9' ? '0' : (k <= 'Z' ? '1' : '2') + k;   // ก–ฮ เรียงตามรหัสอักขระตรงกับลำดับพจนานุกรม
+  items = d.map(x => [x, letterOf(x[1])]).sort((a, b) => (rank(a[1]) > rank(b[1])) - (rank(a[1]) < rank(b[1])) || a[0][1].localeCompare(b[0][1], 'th', { numeric: true }));
+  items.forEach(([, k], i) => { if (!(k in first)) first[k] = i; });
+  $('az').innerHTML = Object.keys(first).map(k => `<button type="button" data-k="${k}" aria-pressed="false" aria-label="ไปที่หมวด ${k}">${k}</button>`).join('');
+  items = items.map(x => x[0]);
+  items.forEach((x, i) => { byCode.set(x[0], x); idxOf.set(x[0], i); });
+  hay = items.map(hayOf); render(); renderCart();
+}).catch(e => { $('count').textContent = 'โหลดข้อมูลราคาไม่สำเร็จ (' + e.message + ') ลองโหลดหน้านี้ใหม่'; });
+</script>
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
+</body>
+</html>
