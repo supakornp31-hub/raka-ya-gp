@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>เช็คราคายาและ GP</title>
-<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก ยืนยันการขายเก็บประวัติและดาวน์โหลดย้อนหลัง หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
+<meta name="claude:search" content="เครื่องมือเช็คราคาขายยาของร้านขายยา ค้นหาด้วยชื่อ รหัส บาร์โค้ด ประเภทยา หรือตัวยาสำคัญ กดตัวอักษรเพื่อกระโดดไปหมวดนั้น แต่ละรายการมีป้ายราคา 3 ช่อง หน้าร้าน LINE MAN และ Shopee หลังหักค่า GP ป้ายประเภทยาบอกรายการที่ขายหน้าร้านเท่านั้น ปรับจำนวนเพื่อดูราคารวม ใส่ตะกร้าแล้วคัดลอกสรุปไปวางใน LINE สร้างรูปใบเสร็จตามราคาช่องทางที่เลือก ยืนยันการขายเก็บประวัติ ออกใบเสนอราคาและใบเสร็จ A4 หรือกรอกตัวเลขคำนวณราคาในแอปเอง พร้อม QR พร้อมเพย์ของร้าน กดดาวเก็บรายการโปรด กรองรายการได้ หน้าตาแบบ liquid glass การ์ดกระจกบนพื้นเขียวมินต์ ใช้บนโทรศัพท์เป็นหลัก. Drug price checker, GP calculator, receipt.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -225,6 +225,21 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .hbill .bd .row { display: flex; gap: 8px; }
 .hbill .bd button { flex: 1; min-height: 44px; border-radius: 12px; border: 1px solid var(--rule); background: #ffffff; font: 700 14px var(--font); color: var(--ink); }
 .hbill .bd button.del { color: var(--crit); flex: 0 0 auto; padding: 0 14px; }
+.cart-act { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.docb { background: #0b3f74 !important; }
+.shopset { border: 1px solid var(--rule); border-radius: 14px; padding: 10px 12px; background: #ffffff; display: grid; gap: 8px; }
+.shopset summary { font-weight: 700; min-height: 32px; cursor: pointer; } .shopset small { font-weight: 400; color: var(--crit); }
+.shopset[open] { gap: 10px; }
+#d-pages img { width: 100%; height: auto; display: block; margin-bottom: 10px; border: 1px solid var(--rule); border-radius: 6px; background: #ffffff; box-shadow: 0 2px 10px rgba(0, 0, 0, .08); }
+#printArea { display: none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background: #ffffff !important; }
+  body > *:not(#printArea) { display: none !important; }
+  #printArea { display: block !important; }
+  #printArea img { display: block; width: 210mm; height: 296.5mm; page-break-after: always; break-after: page; }
+  #printArea img:last-child { page-break-after: auto; break-after: auto; }
+}
 .clr { min-height: 44px; padding: 0 14px; border: 1px solid var(--rule); border-radius: 14px; background: #ffffff; color: var(--crit); font: 700 15px var(--font); }
 .cbot { border-top: 1px solid var(--rule); }
 .cbot:empty { display: none; }
@@ -319,7 +334,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
     <div id="cart-list" class="sh-body"></div>
     <div class="tot">
       <div id="cart-sum"></div>
-      <div class="sh-act"><button id="cart-rc" type="button" class="primary">สร้างใบเสร็จ</button><button id="cart-copy" type="button" class="ghost">คัดลอกสรุป</button><button id="cart-clear" type="button" class="ghost warn">ล้างตะกร้า</button></div>
+      <div class="sh-act cart-act"><button id="cart-rc" type="button" class="primary">สร้างใบเสร็จ</button><button id="cart-doc" type="button" class="primary docb">เอกสาร A4</button><button id="cart-copy" type="button" class="ghost">คัดลอกสรุป</button><button id="cart-clear" type="button" class="ghost warn">ล้างตะกร้า</button></div>
     </div>
   </div>
 </div>
@@ -408,6 +423,47 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
     <div class="tot"><div class="sh-act"><button id="h-csv" type="button" class="primary">ดาวน์โหลด CSV</button><button id="h-copy" type="button" class="ghost">คัดลอกไป Excel</button></div></div>
   </div>
 </div>
+<div id="doc" class="dlg" role="dialog" aria-modal="true" aria-labelledby="doc-h" hidden>
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="doc-h" tabindex="-1">เอกสาร A4</h2><button type="button" class="x" data-close aria-label="ปิดเอกสาร">×</button></div>
+    <div class="sh-body rc-body">
+      <div class="rch" role="radiogroup" aria-label="ชนิดเอกสาร">
+        <label><input type="radio" name="dt" value="QT" checked>ใบเสนอราคา</label>
+        <label><input type="radio" name="dt" value="RC">ใบเสร็จรับเงิน</label>
+      </div>
+      <div class="rch" role="radiogroup" aria-label="ราคาที่ใช้">
+        <label><input type="radio" name="dch" value="shop" checked>ราคาหน้าร้าน</label>
+        <label class="lmc"><input type="radio" name="dch" value="lm">LINE MAN</label>
+        <label class="spc"><input type="radio" name="dch" value="sp">Shopee</label>
+      </div>
+      <label class="fld"><span>ชื่อลูกค้า</span><input id="d-cust" type="text" autocomplete="off" placeholder="เช่น คลินิก… / คุณ…"></label>
+      <label class="fld"><span>ที่อยู่ / เบอร์โทรลูกค้า <small>ไม่บังคับ</small></span><input id="d-caddr" type="text" autocomplete="off"></label>
+      <div class="fl2">
+        <label class="fld"><span>เลขที่เอกสาร</span><input id="d-no" type="text" autocomplete="off"></label>
+        <label class="fld"><span>ส่วนลด (บาท)</span><input id="d-disc" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0"></label>
+      </div>
+      <div class="fl2">
+        <label class="fld" id="d-validw"><span>ยืนราคา (วัน)</span><input id="d-valid" type="number" inputmode="numeric" min="1" step="1" value="15"></label>
+        <label class="fld" id="d-paidw" hidden><span>รับเงินมา (บาท)</span><input id="d-paid" type="number" inputmode="decimal" min="0" step="0.01" placeholder="เท่ายอดสุทธิ"></label>
+        <label class="fld"><span>หมายเหตุ <small>ไม่บังคับ</small></span><input id="d-note" type="text" autocomplete="off"></label>
+      </div>
+      <details class="shopset"><summary>ข้อมูลร้านบนหัวเอกสาร <small id="d-shopst"></small></summary>
+        <label class="fld"><span>ชื่อร้าน</span><input id="s-name" type="text" autocomplete="off"></label>
+        <label class="fld"><span>เลขประจำตัวผู้เสียภาษี</span><input id="s-tax" type="text" inputmode="numeric" autocomplete="off"></label>
+        <label class="fld"><span>ที่อยู่ร้าน</span><input id="s-addr" type="text" autocomplete="off"></label>
+        <label class="fld"><span>เบอร์โทร</span><input id="s-tel" type="tel" autocomplete="off"></label>
+        <p class="note">เก็บไว้ในเครื่องนี้ กรอกครั้งเดียวใช้ได้ตลอด</p>
+      </details>
+      <p id="d-note2" class="note"></p>
+      <div id="d-pages"></div>
+    </div>
+    <div class="tot">
+      <button id="d-ok" type="button" class="okb" hidden>ยืนยันการขาย</button>
+      <div class="sh-act"><button id="d-print" type="button" class="primary">พิมพ์ / PDF</button><button id="d-share" type="button" class="ghost">แชร์รูป</button></div>
+    </div>
+  </div>
+</div>
+<div id="printArea" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="qrcode.js"></script>
 <script>
@@ -599,9 +655,9 @@ function closeD() {
   if (top.back && top.back.isConnected) top.back.focus();
 }
 // ปิดใบเสร็จหลังยืนยันขาย: ปิดตะกร้า (ที่ว่างแล้ว) ด้านล่างไปด้วย กลับหน้าหลักทันที
-const closeAfterSale = () => { if ($('rcpt').hidden && !$('cart').hidden && !cartLines().length) closeD(); };
+const closeAfterSale = () => { if ($('rcpt').hidden && $('doc').hidden && !$('cart').hidden && !cartLines().length) closeD(); };
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && stack.length) { e.preventDefault(); closeD(); } });
-for (const d of document.querySelectorAll('.dlg')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) { closeD(); if (d.id === 'rcpt') closeAfterSale(); } });
+for (const d of document.querySelectorAll('.dlg')) d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-close]')) { closeD(); if (d.id === 'rcpt' || d.id === 'doc') closeAfterSale(); } });
 
 // ตะกร้า
 const saveCart = () => save('cart', cart);
@@ -664,7 +720,7 @@ const saleNet = s => s.ch === 'shop' ? s.total : r2(s.total * (1 - s.gp / 100));
 const saleProfit = s => r2(s.lines.filter(l => l.k > 0).reduce((a, l) => a + l.p * l.q * (1 - s.gp / 100) - l.k * l.q, 0));
 const noCost = s => s.lines.filter(l => !(l.k > 0)).length;
 function salesCount() {
-  const k = dayKey(new Date()), today = sales.filter(x => x.no.startsWith('KN' + k));
+  const today = sales.filter(x => new Date(x.t).toDateString() === new Date().toDateString());
   $('histsub').textContent = today.length ? `วันนี้ ${today.length} บิล · ฿${baht(r2(today.reduce((a, x) => a + x.total, 0)))}` : sales.length ? `ทั้งหมด ${sales.length} บิล` : 'ยังไม่มีบิล';
 }
 let hr = 'today';
@@ -689,8 +745,9 @@ function histRender() {
   let last = '', html = '';
   for (const s of rows) {
     const d = tdate(s.t); if (d !== last) { html += `<p class="hday">${d}</p>`; last = d; }
-    html += `<details class="hbill" data-no="${esc(s.no)}"><summary><span class="pill ${s.ch}">${CHN[s.ch]}</span><span class="no"><b>${ttime(s.t)}</b> · ${s.lines.length} รายการ<br>${esc(s.no)}</span><span class="amt">฿${baht(s.total)}</span></summary>
+    html += `<details class="hbill" data-no="${esc(s.no)}"><summary><span class="pill ${s.ch}">${CHN[s.ch]}</span><span class="no"><b>${ttime(s.t)}</b> · ${s.lines.length} รายการ<br>${esc(s.no)}${s.cust ? ' · ' + esc(s.cust) : ''}</span><span class="amt">฿${baht(s.total)}</span></summary>
       <div class="bd"><table><tbody>${s.lines.map(l => `<tr><th scope="row">${esc(l.n)}<br><small>${l.q} ${esc(l.u)} × ฿${baht(l.p)}</small></th><td>฿${baht(r2(l.p * l.q))}</td></tr>`).join('')}
+      ${s.disc ? `<tr><th scope="row">ส่วนลด</th><td>−฿${baht(s.disc)}</td></tr>` : ''}
       ${s.ch !== 'shop' ? `<tr><th scope="row">ได้รับจริง (หัก GP ${s.gp}%)</th><td>฿${baht(saleNet(s))}</td></tr>` : ''}
       ${noCost(s) < s.lines.length ? `<tr><th scope="row">กำไร${noCost(s) ? ' *' : ''}</th><td class="${saleProfit(s) < 0 ? 'neg' : ''}">฿${baht(saleProfit(s))}</td></tr>` : ''}</tbody></table>
       <div class="row"><button type="button" data-h="view">ดูใบเสร็จ</button><button type="button" data-h="del" class="del">ลบ</button></div></div></details>`;
@@ -984,6 +1041,183 @@ $('x-csv').addEventListener('click', () => {
   try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); toast('บันทึกไฟล์แล้ว ถ้าไม่มีไฟล์ขึ้น ใช้ปุ่มคัดลอกแทน'); }
   catch (e) { toast('เครื่องนี้บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน'); }
 });
+
+// ---------- เอกสาร A4: ใบเสนอราคา / ใบเสร็จรับเงินเต็มรูป ----------
+// จำนวนเงินเป็นตัวหนังสือ เช่น 500 → ห้าร้อยบาทถ้วน, 21.50 → ยี่สิบเอ็ดบาทห้าสิบสตางค์
+function bahtText(n) {
+  const D = ['', 'หนึ่ง', 'สอง', 'สาม', 'สี่', 'ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า'], POS = ['', 'สิบ', 'ร้อย', 'พัน', 'หมื่น', 'แสน'];
+  const read = (str, higher) => {
+    str = str.replace(/^0+/, ''); if (!str) return '';
+    if (str.length > 6) { const hi = str.slice(0, -6); return read(hi, false) + 'ล้าน' + read(str.slice(-6), true); }
+    let out = '';
+    for (let i = 0; i < str.length; i++) {
+      const d = +str[i], p = str.length - i - 1; if (!d) continue;
+      if (p === 0 && d === 1 && (str.length > 1 || higher)) out += 'เอ็ด';
+      else if (p === 1 && d === 2) out += 'ยี่';
+      else if (!(p === 1 && d === 1)) out += D[d];
+      out += POS[p];
+    }
+    return out;
+  };
+  const [b, st] = (Math.round(Math.abs(n) * 100) / 100).toFixed(2).split('.');
+  return (+b ? read(b, false) : 'ศูนย์') + 'บาท' + (+st ? read(st, false) + 'สตางค์' : 'ถ้วน');
+}
+console.assert(bahtText(500) === 'ห้าร้อยบาทถ้วน' && bahtText(21.5) === 'ยี่สิบเอ็ดบาทห้าสิบสตางค์' && bahtText(101) === 'หนึ่งร้อยเอ็ดบาทถ้วน' && bahtText(1000001) === 'หนึ่งล้านเอ็ดบาทถ้วน' && bahtText(11) === 'สิบเอ็ดบาทถ้วน' && bahtText(1250000.01) === 'หนึ่งล้านสองแสนห้าหมื่นบาทหนึ่งสตางค์', 'bahtText');
+
+const shop = Object.assign({ name: SHOP.th, tax: '', addr: '', tel: '' }, objOf(load('shopInfo', {})));
+const docSeq = Object.assign({ QT: 0, RC: 0 }, objOf(load('docSeq', {})));
+let dt = 'QT', dch = 'shop', docPages = [], docState = null;
+const DOCT = { QT: { th: 'ใบเสนอราคา', en: 'QUOTATION' }, RC: { th: 'ใบเสร็จรับเงิน', en: 'RECEIPT' } };
+const yy = () => String(new Date().getFullYear() + 543).slice(2);
+const suggestNo = t => `${t}${yy()}-${String(docSeq[t] + 1).padStart(4, '0')}`;
+function shopStatus() { $('d-shopst').textContent = shop.addr && shop.tel ? '' : ' · ยังไม่ได้กรอก'; }
+for (const k of ['name', 'tax', 'addr', 'tel']) {
+  $('s-' + k).value = shop[k];
+  $('s-' + k).addEventListener('input', e => { shop[k] = e.target.value.trim(); save('shopInfo', shop); shopStatus(); drawDocSoon(); });
+}
+function docData() {
+  const all = cartLines(), lines = dch === 'shop' ? all : all.filter(([x]) => CAT[catOf(x[0])].online !== false);
+  const ls = lines.map(([x, q]) => ({ c: x[0], n: x[1], u: x[2], q, p: dch === 'shop' ? x[4] : appOf(x[4], dch), k: x[3] || 0 }));
+  const sub = r2(ls.reduce((a, l) => a + l.p * l.q, 0)), disc = Math.min(sub, Math.max(0, parseFloat($('d-disc').value) || 0));
+  const total = r2(sub - disc), paid = parseFloat($('d-paid').value);
+  return { t: dt, no: $('d-no').value.trim() || suggestNo(dt), date: Date.now(), ch: dch, lines: ls, sub, disc, total, skip: all.length - lines.length,
+    cust: $('d-cust').value.trim(), caddr: $('d-caddr').value.trim(), note: $('d-note').value.trim(),
+    valid: Math.max(1, parseInt($('d-valid').value) || 15), paid: paid >= 0 && !isNaN(paid) ? paid : total };
+}
+// วาด A4 ที่ 200 dpi (1654 × 2339 px) หน่วยเป็นมิลลิเมตร
+async function drawDoc() {
+  const d = docData();
+  $('d-validw').hidden = d.t !== 'QT'; $('d-paidw').hidden = d.t !== 'RC'; $('d-ok').hidden = d.t !== 'RC';
+  if (d.t === 'RC') { const done = sales.some(x => x.no === d.no); $('d-ok').disabled = done; $('d-ok').textContent = done ? `✓ บันทึกการขายแล้ว · ${d.no}` : 'ยืนยันการขาย'; $('d-ok').classList.toggle('done', done); }
+  $('d-note2').textContent = d.skip ? `ไม่ใส่ ${d.skip} รายการที่ขายหน้าร้านเท่านั้น (ราคาแอป)` : '';
+  try { await Promise.all([document.fonts.load('700 40px Anuphan'), document.fonts.load('400 30px Anuphan'), logoImg.decode()]); } catch (e) {}
+  const W = 1654, H = 2339, k = W / 210, F = 'Anuphan, "Noto Sans Thai", sans-serif', M = 14;
+  const pt = n => n * 0.3528 * k;
+  const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic'; return [c, x]; };
+  const T = (x, str, mx, my, o = {}) => { x.font = `${o.b ? 700 : 400} ${pt(o.s || 10)}px ${F}`; x.fillStyle = o.c || '#111111'; x.textAlign = o.a || 'left'; x.fillText(str, mx * k, my * k); };
+  const box = (x, mx, my, mw, mh, fill) => { if (fill) { x.fillStyle = fill; x.fillRect(mx * k, my * k, mw * k, mh * k); } x.strokeStyle = '#222222'; x.lineWidth = 2; x.strokeRect(mx * k, my * k, mw * k, mh * k); };
+  const line = (x, x1, y1, x2, y2, c = '#222222', w = 2) => { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); x.moveTo(x1 * k, y1 * k); x.lineTo(x2 * k, y2 * k); x.stroke(); };
+  const fdate = t => { const z = new Date(t); return `${p2(z.getDate())}/${p2(z.getMonth() + 1)}/${z.getFullYear() + 543}`; };
+  // คอลัมน์ตาราง (มม.)
+  const C = { no: [M, 12], name: [M + 12, 0], q: [0, 20], u: [0, 22], p: [0, 28], s: [0, 28] };
+  C.s[0] = 210 - M - 28; C.p[0] = C.s[0] - 28; C.u[0] = C.p[0] - 22; C.q[0] = C.u[0] - 20; C.name[1] = C.q[0] - C.name[0];
+  // จัดรายการลงหน้า: ทุกหน้าเว้นที่ท้ายไว้สำหรับสรุปยอดและช่องลงนาม
+  const [, mctx] = mk(); mctx.font = `400 ${pt(10)}px ${F}`;
+  const rows = d.lines.map((l, i) => ({ i: i + 1, l, name: wrap(mctx, l.n, (C.name[1] - 3) * k) }));
+  const top = 82, rowH = 6.2, bottom = 297 - M - 78;
+  const pages = [[]]; let y = top + 9;
+  for (const r of rows) { const h = r.name.length * rowH + 1.5; if (y + h > bottom && pages[pages.length - 1].length) { pages.push([]); y = top + 9; } pages[pages.length - 1].push(r); y += h; }
+  const N = pages.length, out = [];
+  pages.forEach((pg, pi) => {
+    const [cv, x] = mk();
+    T(x, `หน้า ${pi + 1} / ${N}`, 210 - M, 292, { s: 8, a: 'right', c: '#555555' });
+    // หัวเอกสาร: ชื่อร้าน เลขผู้เสียภาษี ที่อยู่ โลโก้
+    T(x, shop.name || SHOP.th, M, 22, { s: 15, b: 1 });
+    x.font = `700 ${pt(15)}px ${F}`; const nw = x.measureText(shop.name || SHOP.th).width / k;
+    if (shop.tax) T(x, `เลขประจำตัวผู้เสียภาษี ${shop.tax}`, M + nw + 5, 22, { s: 9.5 });
+    T(x, [shop.addr, shop.tel && `โทร ${shop.tel}`].filter(Boolean).join('  ') || ' ', M, 29, { s: 9.5 });
+    if (logoImg.naturalWidth) { const lh = 15, lw = lh * logoImg.naturalWidth / logoImg.naturalHeight; x.drawImage(logoImg, (210 - M - lw) * k, 10 * k, lw * k, lh * k); }
+    line(x, M, 33, 210 - M, 33);
+    // แถบชื่อเอกสาร
+    x.fillStyle = '#ececec'; x.fillRect(M * k, 35 * k, (210 - 2 * M) * k, 10 * k);
+    T(x, `${DOCT[d.t].th}  ${DOCT[d.t].en}`, 105, 42, { s: 13, b: 1, a: 'center' });
+    // ลูกค้า / เลขที่ / วันที่
+    T(x, 'ชื่อลูกค้า', M, 54, { s: 10 }); T(x, d.cust || 'ลูกค้าทั่วไป', M + 22, 54, { s: 10, b: 1 });
+    T(x, 'ที่อยู่/โทร', M, 61, { s: 10 }); T(x, d.caddr || '-', M + 22, 61, { s: 10 });
+    const rx = 140;
+    T(x, 'เลขที่', rx, 54, { s: 10 }); T(x, d.no, 210 - M, 54, { s: 10, b: 1, a: 'right' });
+    T(x, 'วันที่', rx, 61, { s: 10 }); T(x, fdate(d.date), 210 - M, 61, { s: 10, a: 'right' });
+    if (d.t === 'QT') { T(x, 'ยืนราคาถึง', rx, 68, { s: 10 }); T(x, fdate(d.date + d.valid * 864e5), 210 - M, 68, { s: 10, a: 'right' }); }
+    T(x, `ราคา: ${{ shop: 'ราคาหน้าร้าน', lm: 'LINE MAN', sp: 'Shopee' }[d.ch]}`, M, 68, { s: 9, c: '#555555' });
+    // หัวตาราง
+    box(x, M, top - 1, 210 - 2 * M, 8);
+    for (const key of ['name', 'q', 'u', 'p', 's']) line(x, C[key][0], top - 1, C[key][0], top + 7);
+    const hy = top + 4.5;
+    T(x, 'ลำดับ', C.no[0] + 6, hy, { s: 9.5, b: 1, a: 'center' }); T(x, 'รายการ', C.name[0] + C.name[1] / 2, hy, { s: 9.5, b: 1, a: 'center' });
+    T(x, 'จำนวน', C.q[0] + 10, hy, { s: 9.5, b: 1, a: 'center' }); T(x, 'หน่วย', C.u[0] + 11, hy, { s: 9.5, b: 1, a: 'center' });
+    T(x, 'ราคาต่อหน่วย', C.p[0] + 14, hy, { s: 9.5, b: 1, a: 'center' }); T(x, 'ราคารวม', C.s[0] + 14, hy, { s: 9.5, b: 1, a: 'center' });
+    let ry = top + 13;
+    for (const r of pg) {
+      T(x, String(r.i), C.no[0] + 6, ry, { s: 10, a: 'center' });
+      r.name.forEach((t, j) => T(x, t, C.name[0] + 1.5, ry + j * rowH, { s: 10 }));
+      T(x, r.l.q.toLocaleString('th-TH'), C.q[0] + 18, ry, { s: 10, a: 'right' });
+      T(x, r.l.u, C.u[0] + 2, ry, { s: 10 });
+      T(x, baht(r.l.p), C.p[0] + 26, ry, { s: 10, a: 'right' });
+      T(x, baht(r2(r.l.p * r.l.q)), C.s[0] + 26, ry, { s: 10, a: 'right' });
+      ry += r.name.length * rowH + 1.5;
+    }
+    const fy = 297 - M - 72;
+    line(x, M, fy - 3, 210 - M, fy - 3, '#999999', 1.5);
+    if (pi === N - 1) {
+      // จำนวนเงินตัวหนังสือ + สรุปยอด
+      box(x, M, fy, 110, 8, '#f6f6f6'); T(x, `(${bahtText(d.total)})`, M + 55, fy + 5.6, { s: 10, b: 1, a: 'center' });
+      const sx = 140, vx = 210 - M - 34;
+      const sumRow = (label, val, yy, bold) => { T(x, label, vx - 3, yy + 5.6, { s: 10, b: bold, a: 'right' }); box(x, vx, yy, 34, 8); T(x, val, 210 - M - 2, yy + 5.6, { s: 10, b: bold, a: 'right' }); };
+      sumRow('ราคารวม', baht(d.sub), fy, 1); sumRow('ส่วนลด', baht(d.disc), fy + 9, 0); sumRow('เป็นเงินทั้งสิ้น', baht(d.total), fy + 18, 1);
+      if (d.t === 'RC') {
+        T(x, `รับเงินมา  ${baht(d.paid)}`, M, fy + 15, { s: 10 }); T(x, `เงินทอน  ${baht(Math.max(0, r2(d.paid - d.total)))}`, M + 50, fy + 15, { s: 10 });
+      } else {
+        T(x, `ยืนราคา ${d.valid} วัน นับจากวันที่เสนอราคา`, M, fy + 15, { s: 9.5 });
+      }
+      if (d.note) T(x, `หมายเหตุ: ${d.note}`, M, fy + 22, { s: 9.5, c: '#333333' });
+      // ช่องลงนาม
+      const sigs = d.t === 'RC'
+        ? [['ผู้รับสินค้า', 'ได้รับสินค้าครบถ้วนถูกต้องแล้ว'], ['ผู้ตรวจสอบสินค้า', 'สินค้าอยู่ในสภาพถูกต้อง'], ['ผู้ส่งสินค้า', 'ส่งสินค้าถึงมือลูกค้าเรียบร้อย'], [`ในนาม ${shop.name || SHOP.th}`, 'ได้รับเงินครบจำนวนแล้ว', 'ผู้มีอำนาจลงนาม / ผู้รับเงิน']]
+        : [['ลูกค้า', 'อนุมัติสั่งซื้อตามใบเสนอราคานี้', 'ผู้อนุมัติสั่งซื้อ'], [`ในนาม ${shop.name || SHOP.th}`, '', 'ผู้เสนอราคา']];
+      const sy = fy + 28, sh = 34, sw = (210 - 2 * M) / sigs.length;
+      sigs.forEach(([h1, h2, who], i) => {
+        const sx0 = M + i * sw; box(x, sx0, sy, sw, sh);
+        line(x, sx0, sy + 10, sx0 + sw, sy + 10, '#222222', 1.5);
+        T(x, h1, sx0 + 2, sy + 4.5, { s: 8.5 }); if (h2) T(x, h2, sx0 + 2, sy + 8.6, { s: 8.5, b: 1 });
+        const cx = sx0 + sw / 2;
+        T(x, '...............................................', cx, sy + 23, { s: 9, a: 'center', c: '#666666' });
+        T(x, `ลงนาม${who || h1}`, cx, sy + 27.5, { s: 9, a: 'center' });
+        T(x, 'วันที่ ....... / ....... / ..........', cx, sy + 32, { s: 8.5, a: 'center' });
+      });
+    }
+    out.push(cv);
+  });
+  docPages = out; docState = d;
+  $('d-pages').innerHTML = '';
+  for (const c of out) { const im = new Image(); im.alt = `${DOCT[d.t].th} หน้า ${out.indexOf(c) + 1}`; im.src = c.toDataURL('image/png'); $('d-pages').appendChild(im); }
+}
+let docT; const drawDocSoon = () => { clearTimeout(docT); docT = setTimeout(drawDoc, 250); };
+// ใช้เลขที่แนะนำแล้ว ขยับตัวนับ (ถ้าผู้ใช้พิมพ์เลขเองไม่ขยับ)
+function useNo() { const d = docState; if (d && d.no === suggestNo(d.t)) { docSeq[d.t]++; save('docSeq', docSeq); } }
+$('cart-doc').addEventListener('click', () => {
+  if (!cartLines().length) return toast('ตะกร้ายังว่าง');
+  openD($('doc')); $('d-no').value = suggestNo(dt); shopStatus(); drawDoc();
+});
+for (const r of document.querySelectorAll('input[name="dt"]')) r.addEventListener('change', () => { dt = r.value; $('d-no').value = suggestNo(dt); drawDoc(); });
+for (const r of document.querySelectorAll('input[name="dch"]')) r.addEventListener('change', () => { dch = r.value; drawDoc(); });
+for (const id of ['d-cust', 'd-caddr', 'd-no', 'd-disc', 'd-valid', 'd-paid', 'd-note']) $(id).addEventListener('input', drawDocSoon);
+$('d-print').addEventListener('click', async () => {
+  await drawDoc(); if (!docPages.length) return;
+  const pa = $('printArea'); pa.innerHTML = '';
+  for (const c of docPages) { const im = new Image(); im.src = c.toDataURL('image/png'); pa.appendChild(im); }
+  await Promise.all([...pa.querySelectorAll('img')].map(im => im.decode().catch(() => {})));
+  useNo();
+  try { window.print(); } catch (e) { toast('เครื่องนี้สั่งพิมพ์ไม่ได้ ใช้ปุ่มแชร์รูปแทน'); }
+});
+$('d-share').addEventListener('click', async () => {
+  await drawDoc(); if (!docPages.length) return;
+  const d = docState, blobs = await Promise.all(docPages.map(c => new Promise(r => c.toBlob(r, 'image/png'))));
+  const files = blobs.map((b, i) => new File([b], `${d.no}${docPages.length > 1 ? '-' + (i + 1) : ''}.png`, { type: 'image/png' }));
+  useNo();
+  try { if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+  toast('กดค้างที่รูปเอกสารแล้วเลือกบันทึกรูป');
+});
+// ใบเสร็จเต็มรูปยืนยันการขายได้เหมือนใบเสร็จย่อ บันทึกลงประวัติด้วยเลขที่เอกสาร
+$('d-ok').addEventListener('click', async () => {
+  await drawDoc(); const d = docState; if (!d || !d.lines.length) return;
+  if (sales.some(x => x.no === d.no)) return toast('เลขที่นี้บันทึกไปแล้ว');
+  const rec = { no: d.no, t: d.date, ch: d.ch, gp: d.ch === 'shop' ? 0 : rate[d.ch], amt: false, total: d.total, disc: d.disc, cust: d.cust, lines: d.lines };
+  sales.push(rec);
+  if (!saveSales()) { sales.pop(); return toast('บันทึกไม่สำเร็จ พื้นที่ในเครื่องเต็ม'); }
+  useNo(); for (const key of Object.keys(cart)) delete cart[key];
+  saveCart(); renderCart(); salesCount(); drawDoc();
+  toast(`บันทึกการขาย ${rec.no} แล้ว · ยอด ฿${baht(rec.total)}`);
+});
 let armT;
 function clearArm() { clearTimeout(armT); const b = $('cart-clear'); delete b.dataset.arm; b.textContent = 'ล้างตะกร้า'; }
 const openCart = () => { openD($('cart')); renderCart(); $('cart-h').focus(); };
@@ -1084,7 +1318,7 @@ Promise.all([
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222051431';
+  const APP_V = '20261222052554';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
