@@ -299,7 +299,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
         <label class="lmc"><input type="radio" name="rch" value="lm">LINE MAN</label>
         <label class="spc"><input type="radio" name="rch" value="sp">Shopee</label>
       </div>
-      <label class="chk" id="rc-amtw"><input id="rc-amt" type="checkbox"><span>ใส่ยอดเงินใน QR<small>ลูกค้าสแกนแล้วยอดขึ้นเอง ควรลองสแกนโอนจริงสัก 1 ครั้งก่อนใช้</small></span></label>
+      <label class="chk" id="rc-amtw"><input id="rc-amt" type="checkbox"><span>ใส่ยอดเงินใน QR<small>ลูกค้าสแกนแล้วยอดขึ้นเอง ไม่ต้องพิมพ์ยอด</small></span></label>
       <p id="rc-note" class="note"></p>
       <img id="rc-img" alt="ภาพใบเสร็จ">
     </div>
@@ -592,7 +592,8 @@ function ppPayload(amount) {
 console.assert(ppPayload(0) === PP && ppPayload(120).includes('5406120.00') && ppPayload(120).includes('010212'), 'ppPayload');
 const logoImg = new Image(); logoImg.src = 'icons/logo.png';
 let rch = 'shop', rcBlob = null;
-try { if (localStorage.getItem('rcAmt') === '1') $('rc-amt').checked = true; } catch (e) {}
+$('rc-amt').checked = true;   // ทดสอบสแกนโอนจริงกับร้านแล้ว ใช้ได้ จึงเปิดเป็นค่าเริ่มต้น
+try { if (localStorage.getItem('rcAmt') === '0') $('rc-amt').checked = false; } catch (e) {}
 // ตัดบรรทัดภาษาไทย (ไม่มีช่องว่าง) ด้วย Intl.Segmenter ถ้าไม่มีให้ตัดทีละตัวอักษร
 function wrap(ctx, text, max) {
   const seg = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(text)].map(x => x.segment) : [...text];
