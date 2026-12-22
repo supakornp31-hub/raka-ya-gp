@@ -13,7 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ราคายา">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Sarabun:wght@400;700&display=swap">
 <style>
 /* Design Read: เครื่องมือเช็คราคาหน้าเคาน์เตอร์ร้านยา สำหรับเจ้าของร้านและพนักงาน ใช้บนมือถือเป็นหลัก ภาษา liquid glass ตามที่เจ้าของสั่ง dial ENERGY 2 / RHYTHM 1 / MOTION 2
    layout: ชื่อหน้าลอยบนพื้นหลังสี + แถบกระจกติดบน (ค้นหา + ตัวอักษร + ตัวกรอง) แล้วเป็นการ์ดกระจก แต่ละการ์ด = ชื่อยา + ป้ายประเภท + ราคา 3 ช่อง + จำนวน/ตะกร้า ทุนกับกำไรพับไว้ด้านล่าง
@@ -855,8 +855,8 @@ async function drawReceipt(sale) {
   $('rc-amtw').hidden = ch !== 'shop' || !draft;
   $('rc-note').textContent = draft && sale.skip ? `ไม่ใส่ ${sale.skip} รายการที่ขายหน้าร้านเท่านั้นในใบเสร็จนี้` : '';
   rcState(draft ? null : sale);
-  try { await Promise.all([document.fonts.load('700 40px Anuphan'), document.fonts.load('400 30px Anuphan'), logoImg.decode()]); } catch (e) {}
-  const W = 1080, P = 72, F = 'Anuphan, "Noto Sans Thai", sans-serif', col = { shop: '#0d2a22', lm: '#00863a', sp: '#d73211' }[ch];
+  try { await Promise.all([document.fonts.load('700 40px Sarabun'), document.fonts.load('400 30px Sarabun'), logoImg.decode()]); } catch (e) {}
+  const W = 1080, P = 72, F = 'Sarabun, Anuphan, "Noto Sans Thai", sans-serif', col = { shop: '#0d2a22', lm: '#00863a', sp: '#d73211' }[ch];
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   ctx.font = `600 34px ${F}`;
   const rows = sale.lines.map(l => ({ name: wrap(ctx, l.n, W - P * 2 - 260), sub: `${l.q} ${l.u} × ฿${baht(l.p)}`, sum: '฿' + baht(r2(l.p * l.q)) }));
@@ -1102,8 +1102,8 @@ async function drawDoc() {
   $('d-validw').hidden = d.t !== 'QT'; $('d-paidw').hidden = d.t !== 'RC'; $('d-ok').hidden = d.t !== 'RC';
   if (d.t === 'RC') { const done = sales.some(x => x.no === d.no); $('d-ok').disabled = done; $('d-ok').textContent = done ? `✓ บันทึกการขายแล้ว · ${d.no}` : 'ยืนยันการขาย'; $('d-ok').classList.toggle('done', done); }
   $('d-note2').textContent = d.skip ? `ไม่ใส่ ${d.skip} รายการที่ขายหน้าร้านเท่านั้น (ราคาแอป)` : '';
-  try { await Promise.all([document.fonts.load('700 40px Anuphan'), document.fonts.load('400 30px Anuphan'), logoImg.decode()]); } catch (e) {}
-  const W = 1654, H = 2339, k = W / 210, F = 'Anuphan, "Noto Sans Thai", sans-serif', M = 14;
+  try { await Promise.all([document.fonts.load('700 40px Sarabun'), document.fonts.load('400 30px Sarabun'), logoImg.decode()]); } catch (e) {}
+  const W = 1654, H = 2339, k = W / 210, F = 'Sarabun, Anuphan, "Noto Sans Thai", sans-serif', M = 14;
   const pt = n => n * 0.3528 * k;
   const mk = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'); x.fillStyle = '#ffffff'; x.fillRect(0, 0, W, H); x.textBaseline = 'alphabetic'; return [c, x]; };
   const T = (x, str, mx, my, o = {}) => { x.font = `${o.b ? 700 : 400} ${pt(o.s || 10)}px ${F}`; x.fillStyle = o.c || '#111111'; x.textAlign = o.a || 'left'; x.fillText(str, mx * k, my * k); };
@@ -1413,7 +1413,7 @@ Promise.all([
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222054031';
+  const APP_V = '20261222055034';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
