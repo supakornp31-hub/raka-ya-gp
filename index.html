@@ -186,6 +186,11 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .tot .lmc { color: color-mix(in srgb, var(--lm) 80%, #000000); } .tot .spc { color: color-mix(in srgb, var(--sp) 80%, #000000); }
 .sh-act { display: flex; gap: 8px; }
 .sh-act button { flex: 1; min-height: 52px; border-radius: 16px; font: 700 16px var(--font); }
+.it.low { border-color: rgba(183, 28, 28, .55); box-shadow: var(--shadow), 0 0 0 2px rgba(183, 28, 28, .25); }
+#chips .lowc { color: var(--crit); } #chips .lowc[aria-pressed="true"] { background: var(--crit); color: #ffffff; }
+.minp { justify-content: space-between; }
+.minp i { font-style: normal; display: flex; align-items: center; gap: 4px; color: var(--muted); }
+.minp input { width: 60px; height: 44px; font: 700 16px var(--font); padding: 0 8px; border: 1px solid var(--rule); border-radius: 14px; background: rgba(255, 255, 255, .9); color: var(--ink); text-align: right; }
 .calcb { display: flex; align-items: center; gap: 10px; flex: 1 1 auto; min-height: 56px; padding: 6px 14px; border-radius: 18px; font: 700 15px/1.15 var(--font); color: var(--ink); text-align: left; }
 .calcb svg { width: 26px; height: 26px; flex: none; }
 .calcb small { display: block; font-weight: 400; font-size: 11px; color: var(--muted); }
@@ -202,6 +207,8 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 .copts span { display: block; font-size: 12px; color: var(--muted); font-weight: 700; } .copts b { font-size: 20px; }
 .copts .on { outline: 2px solid var(--ink); }
 #c-out table { margin: 10px 0 0; }
+.rch4 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.xscroll { overflow-x: auto; } .xscroll table { font-size: 12px; white-space: nowrap; } .xscroll th, .xscroll td { text-align: left; padding-inline: 6px; }
 .rc-body { gap: 12px; padding-block: 8px; }
 .rch { display: flex; gap: 2px; padding: 3px; border-radius: 16px; background: rgba(13, 42, 34, .06); border: 1px solid var(--rule); }
 .rch label { position: relative; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 13px; font: 700 15px var(--font); }
@@ -241,6 +248,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
     </div>
   </div>
   <button id="calcbtn" type="button" class="calcb glass" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"></rect><path d="M8.5 7.5h7M9 12h.01M12 12h.01M15 12h.01M9 15.5h.01M12 15.5h.01M15 15.5h.01"></path></svg><span>คำนวณราคาเอง<small>กรอกตัวเลขได้เลย ไม่ต้องค้นหายา</small></span></button>
+  <label class="tele glass minp"><span>เตือนกำไรต่ำกว่า<small>ไฮไลต์การ์ดและกรองได้</small></span><i><input id="minp" type="number" min="0" max="90" step="1" inputmode="decimal" aria-label="เกณฑ์กำไรต่ำ เปอร์เซ็นต์">%</i></label>
   <label class="tele glass"><input id="tele" type="checkbox"><span>ร้านเปิด Telepharmacy แล้ว<small>โชว์ราคาแอปของยาอันตรายและยาบรรจุเสร็จ</small></span></label>
 </div></header>
 <div class="bar"><div class="wrap"><div class="panel glass">
@@ -256,6 +264,7 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
     <button type="button" data-f="online" aria-pressed="false">ลงแอปได้</button>
     <button type="button" data-f="store" aria-pressed="false">หน้าร้านเท่านั้น</button>
     <button type="button" data-f="unk" aria-pressed="false">ยังไม่ระบุ</button>
+    <button type="button" data-f="low" aria-pressed="false" class="lowc">กำไรต่ำ</button>
   </div>
 </div></div></div>
 <main class="wrap">
@@ -265,7 +274,8 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
 </main>
 <footer class="wrap">
   <p class="note">ราคาในแอป = ราคาหน้าร้าน ÷ (1 − GP) แล้วปัดขึ้นตามแบบที่เลือก (บาทเต็ม / ลงท้าย 9 / ทีละ 5) จึงได้รับเงินไม่น้อยกว่าราคาหน้าร้านหลังหัก GP เสมอ ทุนใช้ราคาทุนล่าสุด (ถ้าไม่มีใช้ทุนเฉลี่ย) กำไร % คิดจากราคาขาย</p>
-  <p class="note">ยาอันตรายและยาควบคุมพิเศษขายได้เฉพาะหน้าร้าน จึงไม่แสดงราคาในแอป ถ้าประเภทไม่ถูก แก้ได้ในปุ่ม “รายละเอียด” ของรายการนั้น แล้วกดปุ่มด้านล่างเพื่อคัดลอกส่งให้ทีมแก้ข้อมูล</p>
+  <p class="note">ยาควบคุมพิเศษขายได้เฉพาะหน้าร้าน ยาอันตรายและยาบรรจุเสร็จลงแอปได้เมื่อเปิด Telepharmacy ถ้าประเภทไม่ถูก แก้ได้ในปุ่ม “รายละเอียด” ของรายการนั้น แล้วกดปุ่มด้านล่างเพื่อคัดลอกส่งให้ทีมแก้ข้อมูล</p>
+  <button id="exp-open" class="ghost" type="button" aria-haspopup="dialog">ส่งออกราคาไปลงเมนู LINE MAN / Shopee</button>
   <button id="fix-copy" class="ghost" type="button">คัดลอกรายการที่แก้ประเภท</button>
   <p class="note"><strong>ใช้เป็นไอคอนบน iPhone:</strong> เปิดลิงก์หน้านี้ใน Safari แล้วกดปุ่มแชร์ เลือก “เพิ่มไปยังหน้าจอโฮม” ตั้งชื่อ เช่น “ราคายา” แล้วกดเพิ่ม</p>
 </footer>
@@ -315,18 +325,40 @@ footer { padding-bottom: calc(104px + env(safe-area-inset-bottom)); display: gri
         <label class="spc"><input type="radio" name="cpf" value="sp">Shopee</label>
         <label><input type="radio" name="cpf" value="own">กำหนดเอง</label>
       </div>
-      <div class="rch" role="radiogroup" aria-label="ประเภทการคำนวณ">
+      <div class="rch rch4" role="radiogroup" aria-label="ประเภทการคำนวณ">
         <label><input type="radio" name="cmode" value="want" checked>อยากได้รับเท่านี้</label>
         <label><input type="radio" name="cmode" value="sell">ขายราคานี้</label>
+        <label><input type="radio" name="cmode" value="margin">ทุน + กำไร %</label>
+        <label><input type="radio" name="cmode" value="promo">ลดราคา / โปร</label>
       </div>
       <label class="fld"><span id="c-amt-l">อยากได้รับเงินจริง (บาท)</span><input id="c-amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="เช่น 100"></label>
       <div class="fl2">
         <label class="fld"><span>ค่า GP (%)</span><input id="c-gp" type="number" inputmode="decimal" min="0" max="90" step="0.1"></label>
         <label class="fld"><span>ทุน (บาท) <small>ไม่บังคับ</small></span><input id="c-cost" type="number" inputmode="decimal" min="0" step="0.01" placeholder="ใส่เพื่อดูกำไร"></label>
       </div>
+      <label class="fld" id="c-discw" hidden><span>ลดราคา (%)</span><input id="c-disc" type="number" inputmode="decimal" min="0" max="90" step="1" placeholder="เช่น 10"></label>
       <div id="c-out" aria-live="polite"></div>
     </div>
     <div class="tot"><div class="sh-act"><button id="c-reset" type="button" class="ghost warn">เริ่มใหม่</button></div></div>
+  </div>
+</div>
+<div id="exp" class="dlg" role="dialog" aria-modal="true" aria-labelledby="exp-h" hidden>
+  <div class="sheet">
+    <div class="sh-hd"><h2 id="exp-h" tabindex="-1">ส่งออกราคาลงเมนูแอป</h2><button type="button" class="x" data-close aria-label="ปิด">×</button></div>
+    <div class="sh-body rc-body">
+      <div class="rch" role="radiogroup" aria-label="แพลตฟอร์ม">
+        <label class="lmc"><input type="radio" name="xpf" value="lm" checked>LINE MAN</label>
+        <label class="spc"><input type="radio" name="xpf" value="sp">Shopee</label>
+      </div>
+      <div class="rch" role="radiogroup" aria-label="รายการที่ส่งออก">
+        <label><input type="radio" name="xset" value="all" checked>ทุกรายการที่ลงแอปได้</label>
+        <label><input type="radio" name="xset" value="fav">เฉพาะรายการโปรด</label>
+      </div>
+      <label class="chk"><input id="x-unk" type="checkbox"><span>รวมรายการที่ยังไม่ระบุประเภท<small>ตรวจประเภทก่อนลงขายจริง</small></span></label>
+      <p id="x-sum" class="note"></p>
+      <div class="xscroll"><table id="x-prev"></table></div>
+    </div>
+    <div class="tot"><div class="sh-act"><button id="x-copy" type="button" class="primary">คัดลอกไป Excel</button><button id="x-csv" type="button" class="ghost">บันทึกไฟล์ CSV</button></div></div>
   </div>
 </div>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -337,6 +369,10 @@ const PAGE = 60, DEF = { lm: 32.1, sp: 20 };   // LINE MAN ตาม bungmus.blo
 // ยาอันตราย/ยาบรรจุเสร็จ ส่งนอกร้านได้เฉพาะผ่าน Telepharmacy (ประกาศ สธ. มีผล 22 มิ.ย. 2569) จึงลงแอปได้เมื่อร้านเปิดสวิตช์ Telepharmacy
 // ยาแผนโบราณ/สมุนไพร อยู่ใต้ พ.ร.บ.ผลิตภัณฑ์สมุนไพร 2562 ยังไม่ชัดเรื่องขายออนไลน์ ให้เตือนก่อนลงแอป
 let tele = false;
+// เกณฑ์กำไรต่ำ (% ของราคาหน้าร้าน) รายการที่มีทุนและกำไรต่ำกว่าเกณฑ์ หรือขาดทุน จะถูกไฮไลต์
+let minPct = 15;
+try { const v = parseFloat(localStorage.getItem('minPct')); if (v >= 0 && v <= 90) minPct = v; } catch (e) {}
+const isLow = x => x[4] > 0 && x[3] > 0 && (x[4] - x[3]) / x[4] * 100 < minPct;
 try { tele = localStorage.getItem('tele') === '1'; } catch (e) {}
 const CAT = {
   H: { label: 'ยาสามัญประจำบ้าน', online: true },
@@ -347,7 +383,7 @@ const CAT = {
   N: { label: 'ไม่ใช่ยา', online: true },
   '?': { label: 'ยังไม่ระบุประเภท', online: null },
 };
-const FILTERS = { all: 'ทั้งหมด', fav: 'รายการโปรด', online: 'ลงแอปได้', store: 'หน้าร้านเท่านั้น', unk: 'ยังไม่ระบุประเภท' };
+const FILTERS = { all: 'ทั้งหมด', fav: 'รายการโปรด', online: 'ลงแอปได้', store: 'หน้าร้านเท่านั้น', unk: 'ยังไม่ระบุประเภท', low: 'กำไรต่ำกว่าเกณฑ์' };
 const $ = id => document.getElementById(id);
 const baht = n => n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const short = n => n.toLocaleString('th-TH', { maximumFractionDigits: 2 });   // ราคาเด่น: ไม่แสดง .00
@@ -395,7 +431,7 @@ const baseCat = code => { const c = cats[code]; return Array.isArray(c) && c[0] 
 const catOf = code => over[code] || baseCat(code);   // ที่ผู้ใช้แก้เองทับข้อมูลจาก cat.json
 const ingOf = code => { const c = cats[code]; return Array.isArray(c) && c[1] ? String(c[1]) : ''; };
 const hayOf = x => (x[1] + ' ' + x[0] + ' ' + x[5] + ' ' + CAT[catOf(x[0])].label + ' ' + ingOf(x[0])).toLowerCase();
-const pass = x => filter === 'all' ? true : filter === 'fav' ? favs.has(x[0]) : filter === 'unk' ? catOf(x[0]) === '?' : CAT[catOf(x[0])].online === (filter === 'online');
+const pass = x => filter === 'all' ? true : filter === 'low' ? isLow(x) : filter === 'fav' ? favs.has(x[0]) : filter === 'unk' ? catOf(x[0]) === '?' : CAT[catOf(x[0])].online === (filter === 'online');
 const appOf = (price, k) => gpCalc(price, rate[k] / 100, round).app;
 
 // ป้ายราคา 3 ช่อง (หรือ หน้าร้าน + แผงห้ามลงแอป) q > 1 แสดงราคารวม
@@ -417,7 +453,7 @@ function card(x) {
   const fix = '<div class="catfix" data-fix></div>';
   if (!price) return `<article class="it glass" data-code="${esc(code)}">${head}<details><summary><span>ยังไม่ได้ตั้งราคาขาย</span><span class="more">ประเภทยา</span></summary>${fix}</details></article>`;
   const profit = price - cost, pct = profit / price * 100, q = qty[code] || 1;
-  const tag = !cost ? 'ไม่มีทุนในระบบ' : `<strong class="${profit < 0 ? 'neg' : ''}">${profit < 0 ? 'ขาดทุน' : 'กำไร'} ${pct.toFixed(1)}%</strong>`;
+  const low = isLow(x), tag = !cost ? 'ไม่มีทุนในระบบ' : `<strong class="${low ? 'neg' : ''}">${profit < 0 ? 'ขาดทุน' : 'กำไร'} ${pct.toFixed(1)}%${low && profit >= 0 ? ` · ต่ำกว่า ${minPct}%` : ''}</strong>`;
   const gain = v => cost ? `<span class="${v - cost < 0 ? 'neg' : ''}">${v - cost < 0 ? 'ขาดทุน ' : ''}฿${baht(Math.abs(v - cost))}</span>` : '–';
   let table;
   if (c.online === false) {
@@ -434,7 +470,7 @@ function card(x) {
         ${row('ได้รับ', money(r => r.same))}${row('กำไร', r => gain(r.same))}</tbody>
       </table>`;
   }
-  return `<article class="it glass" data-code="${esc(code)}">${head}
+  return `<article class="it glass${low ? ' low' : ''}" data-code="${esc(code)}">${head}
     <div class="tags${c.online === false ? ' solo' : ''}">${tags(x, q)}</div>
     <div class="act"><div class="step" role="group" aria-label="จำนวน"><button type="button" data-act="dec" aria-label="ลดจำนวน">−</button><span class="qv" aria-live="polite">${q}</span><button type="button" data-act="inc" aria-label="เพิ่มจำนวน">+</button></div>
       <button type="button" class="add" data-act="add" aria-label="ใส่ตะกร้า ${esc(name)}">+ ใส่ตะกร้า</button></div>
@@ -692,12 +728,38 @@ const cCol = () => cpf === 'sp' ? 'var(--sp)' : cpf === 'lm' ? 'var(--lm)' : 'va
 function calcSync() { $('c-gp').value = cpf === 'own' ? ownGp : rate[cpf]; }
 function calcRender() {
   const amt = parseFloat($('c-amt').value), gp = parseFloat($('c-gp').value), cost = parseFloat($('c-cost').value);
-  $('c-amt-l').textContent = cmode === 'want' ? 'อยากได้รับเงินจริง (บาท)' : 'ราคาขายในแอป (บาท)';
+  $('c-amt-l').textContent = { want: 'อยากได้รับเงินจริง (บาท)', sell: 'ราคาขายในแอป (บาท)', margin: 'กำไรที่ต้องการ (% ของราคาขาย)', promo: 'ราคาปกติหน้าร้าน (บาท)' }[cmode];
+  $('c-discw').hidden = cmode !== 'promo';
   const out = $('c-out');
   if (!(amt > 0)) { out.innerHTML = '<p class="note">กรอกตัวเลขด้านบน ผลจะขึ้นทันที</p>'; return; }
   if (!(gp >= 0 && gp <= 90)) { out.innerHTML = '<p class="note">ใส่ค่า GP ระหว่าง 0 ถึง 90%</p>'; return; }
   const g = gp / 100, name = { lm: 'LINE MAN', sp: 'Shopee', own: 'แอป' }[cpf];
   const gain = v => cost > 0 ? `<tr><th scope="row">กำไรจากทุน ฿${baht(cost)}</th><td class="${v - cost < 0 ? 'neg' : ''}">${v - cost < 0 ? 'ขาดทุน ' : ''}฿${baht(Math.abs(v - cost))} (${((v - cost) / v * 100).toFixed(1)}%)</td></tr>` : '';
+  if ((cmode === 'margin' || cmode === 'promo') && !(cost > 0)) { out.innerHTML = '<p class="note">โหมดนี้ต้องใส่ทุนด้วย</p>'; return; }
+  if (cmode === 'margin') {
+    if (!(amt < 100)) { out.innerHTML = '<p class="note">กำไรต้องน้อยกว่า 100% ของราคาขาย</p>'; return; }
+    const shop = niceUp(cost / (1 - amt / 100), round), r = gpCalc(shop, g, round);
+    const pc = v => ((v - cost) / v * 100).toFixed(1) + '%';
+    out.innerHTML = `<div class="cbig" style="--p:var(--ink)"><span>ราคาหน้าร้านแนะนำ</span><b>฿${short(shop)}</b><small>ทุน ฿${baht(cost)} กำไร ฿${baht(shop - cost)} (${pc(shop)})</small></div>
+      <div class="cbig" style="--p:${cCol()};margin-top:8px"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} กำไร ฿${baht(r.net - cost)} (${pc(r.net)})</small></div>
+      <p class="note">ปัดราคาแบบ${{ int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' }[round]}ตามที่ตั้งไว้ กำไร % คิดจากราคาขาย ราคาในแอปคิดจากราคาหน้าร้านแนะนำ</p>`;
+    return;
+  }
+  if (cmode === 'promo') {
+    const d = parseFloat($('c-disc').value) || 0;
+    if (!(d >= 0 && d < 100)) { out.innerHTML = '<p class="note">ใส่ส่วนลดระหว่าง 0 ถึง 99%</p>'; return; }
+    const shopS = amt * (1 - d / 100), app = gpCalc(amt, g, round).app, appS = app * (1 - d / 100), appNet = appS * (1 - g);
+    const cell = v => `<span class="${v - cost < 0 ? 'neg' : ''}">${v - cost < 0 ? 'ขาดทุน ' : ''}฿${baht(Math.abs(v - cost))}</span>`;
+    const bad = shopS - cost < 0 || appNet - cost < 0;
+    out.innerHTML = `<div class="cbig" style="--p:${bad ? 'var(--crit)' : 'var(--ink)'}"><span>ลด ${d}% แล้ว</span><b>${bad ? 'มีช่องทางที่ขาดทุน' : 'ยังมีกำไรทุกช่องทาง'}</b><small>หน้าร้านเหลือ ฿${baht(shopS)} · ${name} เหลือ ฿${baht(appS)}</small></div>
+      <table><thead><tr><th scope="col"></th><th scope="col">หน้าร้าน</th><th scope="col">${name} ${gp}%</th></tr></thead><tbody>
+      <tr><th scope="row">ราคาปกติ</th><td>฿${baht(amt)}</td><td>฿${baht(app)}</td></tr>
+      <tr><th scope="row">หลังลด ${d}%</th><td>฿${baht(shopS)}</td><td>฿${baht(appS)}</td></tr>
+      <tr><th scope="row">ได้รับจริง</th><td>฿${baht(shopS)}</td><td>฿${baht(appNet)}</td></tr>
+      <tr><th scope="row">กำไร</th><td>${cell(shopS)}</td><td>${cell(appNet)}</td></tr></tbody></table>
+      <p class="note">ลดได้มากสุดโดยไม่ขาดทุน: หน้าร้าน ${(Math.max(0, 1 - cost / amt) * 100).toFixed(1)}% · ${name} ${(Math.max(0, 1 - cost / (app * (1 - g))) * 100).toFixed(1)}%</p>`;
+    return;
+  }
   if (cmode === 'want') {
     const r = gpCalc(amt, g, round), opt = { int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' };
     out.innerHTML = `<div class="cbig" style="--p:${cCol()}"><span>ตั้งราคาใน ${name}</span><b>฿${short(r.app)}</b><small>ได้รับจริง ฿${baht(r.net)} หลังหัก GP ${gp}%</small></div>
@@ -714,8 +776,49 @@ for (const r of document.querySelectorAll('input[name="cpf"]')) r.addEventListen
 for (const r of document.querySelectorAll('input[name="cmode"]')) r.addEventListener('change', () => { cmode = r.value; calcRender(); });
 // แก้ GP ในเครื่องคำนวณ = ใช้เฉพาะที่นี่ ไม่เปลี่ยนค่า GP หลักของการ์ด
 $('c-gp').addEventListener('input', () => { if (cpf === 'own') ownGp = $('c-gp').value; calcRender(); });
-for (const id of ['c-amt', 'c-cost']) $(id).addEventListener('input', calcRender);
-$('c-reset').addEventListener('click', () => { $('c-amt').value = ''; $('c-cost').value = ''; ownGp = ''; calcSync(); calcRender(); $('c-amt').focus(); });
+for (const id of ['c-amt', 'c-cost', 'c-disc']) $(id).addEventListener('input', calcRender);
+$('c-reset').addEventListener('click', () => { $('c-amt').value = ''; $('c-cost').value = ''; $('c-disc').value = ''; ownGp = ''; calcSync(); calcRender(); $('c-amt').focus(); });
+
+// เกณฑ์กำไรต่ำ
+$('minp').value = minPct;
+$('minp').addEventListener('input', e => {
+  const v = parseFloat(e.target.value); minPct = v >= 0 && v <= 90 ? v : 15;
+  try { localStorage.setItem('minPct', String(minPct)); } catch (er) {}
+  lowCount(); render(false);
+});
+function lowCount() { const b = document.querySelector('#chips [data-f="low"]'); if (b) b.textContent = `กำไรต่ำ (${items.filter(isLow).length})`; }
+// ส่งออกราคาลงเมนูแอป: เฉพาะรายการที่ลงแอปได้ ราคาในแอปตาม GP และแบบปัดราคาปัจจุบัน
+let xpf = 'lm', xset = 'all';
+function expRows() {
+  return items.filter(x => x[4] > 0 && (xset === 'all' || favs.has(x[0])))
+    .filter(x => { const o = CAT[catOf(x[0])].online; return o === true || (o === null && $('x-unk').checked); })
+    .map(x => ({ code: x[0], name: x[1], unit: x[2], bc: x[5] || '', shop: x[4], app: appOf(x[4], xpf), cat: CAT[catOf(x[0])].label }));
+}
+const XH = ['รหัส', 'ชื่อสินค้า', 'หน่วย', 'บาร์โค้ด', 'ประเภท', 'ราคาหน้าร้าน', 'ราคาในแอป'];
+const xVals = r => [r.code, r.name, r.unit, r.bc, r.cat, r.shop, r.app];
+function expRender() {
+  const rows = expRows(), name = xpf === 'lm' ? 'LINE MAN' : 'Shopee';
+  $('x-sum').textContent = rows.length ? `${rows.length.toLocaleString('th-TH')} รายการ · ราคา ${name} GP ${rate[xpf]}% ปัดแบบ${{ int: 'บาทเต็ม', 9: 'ลงท้าย 9', 5: 'ทีละ 5' }[round]}${tele ? ' · รวมยาที่ต้องผ่าน Telepharmacy' : ''}` : 'ไม่มีรายการให้ส่งออก';
+  $('x-prev').innerHTML = rows.length ? `<thead><tr>${XH.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.slice(0, 5).map(r => `<tr>${xVals(r).map(v => `<td>${esc(String(v))}</td>`).join('')}</tr>`).join('')}</tbody>${rows.length > 5 ? `<tfoot><tr><td colspan="7">… และอีก ${(rows.length - 5).toLocaleString('th-TH')} รายการ</td></tr></tfoot>` : ''}` : '';
+}
+$('exp-open').addEventListener('click', () => { openD($('exp')); expRender(); });
+for (const r of document.querySelectorAll('input[name="xpf"]')) r.addEventListener('change', () => { xpf = r.value; expRender(); });
+for (const r of document.querySelectorAll('input[name="xset"]')) r.addEventListener('change', () => { xset = r.value; expRender(); });
+$('x-unk').addEventListener('change', expRender);
+$('x-copy').addEventListener('click', () => {
+  const rows = expRows(); if (!rows.length) return toast('ไม่มีรายการให้ส่งออก');
+  const clean = v => String(v).replace(/[\t\r\n]+/g, ' ');
+  copyText([XH, ...rows.map(xVals)].map(a => a.map(clean).join('\t')).join('\n'), `คัดลอก ${rows.length} รายการแล้ว วางใน Excel หรือ Google Sheets ได้เลย`);
+});
+$('x-csv').addEventListener('click', () => {
+  const rows = expRows(); if (!rows.length) return toast('ไม่มีรายการให้ส่งออก');
+  const q = v => /[",\n]/.test(String(v)) ? '"' + String(v).replace(/"/g, '""') + '"' : String(v);
+  // ใส่ BOM ให้ Excel อ่านภาษาไทยถูก
+  const blob = new Blob(['\ufeff' + [XH, ...rows.map(xVals)].map(a => a.map(q).join(',')).join('\r\n')], { type: 'text/csv' });
+  const d = new Date(), fn = `menu-${xpf === 'lm' ? 'lineman' : 'shopee'}-${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.csv`;
+  try { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fn; document.body.appendChild(a); a.click(); a.remove(); toast('บันทึกไฟล์แล้ว ถ้าไม่มีไฟล์ขึ้น ใช้ปุ่มคัดลอกแทน'); }
+  catch (e) { toast('เครื่องนี้บันทึกไฟล์ไม่ได้ ใช้ปุ่มคัดลอกแทน'); }
+});
 let armT;
 function clearArm() { clearTimeout(armT); const b = $('cart-clear'); delete b.dataset.arm; b.textContent = 'ล้างตะกร้า'; }
 $('cartbtn').addEventListener('click', () => { openD($('cart')); renderCart(); $('cart-h').focus(); });
@@ -810,7 +913,7 @@ Promise.all([
   $('az').innerHTML = Object.keys(first).map(k => `<button type="button" data-k="${k}" aria-pressed="false" aria-label="ไปที่หมวด ${k}">${k}</button>`).join('');
   items = items.map(x => x[0]);
   items.forEach((x, i) => { byCode.set(x[0], x); idxOf.set(x[0], i); });
-  hay = items.map(hayOf); render(); renderCart();
+  hay = items.map(hayOf); lowCount(); render(); renderCart();
 }).catch(e => { $('count').textContent = 'โหลดข้อมูลราคาไม่สำเร็จ (' + e.message + ') ลองโหลดหน้านี้ใหม่'; });
 </script>
 <script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));</script>
