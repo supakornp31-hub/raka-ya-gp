@@ -95,6 +95,7 @@ main { padding-block: 16px; display: grid; gap: 12px; }
 .it { border-radius: 24px; padding: 16px 16px 2px; display: grid; gap: 12px; align-content: start; }
 .it h2 { font: 700 19px/1.25 var(--font); margin: 0; overflow-wrap: anywhere; }
 .hd { display: flex; align-items: flex-start; gap: 4px; }
+.pic { width: 64px; height: 64px; flex: none; object-fit: contain; border-radius: 14px; background: #ffffff; border: 1px solid var(--rule); margin-right: 8px; }
 .hd > div { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .meta { color: var(--muted); font-size: 13px; overflow-wrap: anywhere; margin: 0; }
 .it > .meta { padding-bottom: 14px; }
@@ -559,7 +560,8 @@ function tags(x, q) {
 function card(x) {
   const [code, name, unit, cost, price, bc] = x, k = catOf(code), c = CAT[k], ing = ingOf(code), fav = favs.has(code);
   const badge = `<span class="cat c${k === '?' ? 'Q' : k}">${c.online === null ? `⚠ ${c.label} · ตรวจก่อนลงแอป` : c.why && c.online ? `${c.label} · ส่งผ่าน Telepharmacy เท่านั้น` : c.label}</span>`;
-  const head = `<div class="hd"><div><h2>${esc(name)}</h2><p class="meta">ต่อ ${esc(unit)} · ${esc(code)}${bc ? ' · ' + esc(bc) : ''}</p>
+  const pic = imgs[code] ? `<img class="pic" src="${esc(imgs[code])}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
+  const head = `<div class="hd">${pic}<div><h2>${esc(name)}</h2><p class="meta">ต่อ ${esc(unit)} · ${esc(code)}${bc ? ' · ' + esc(bc) : ''}</p>
     <p class="cats">${badge}${ing ? `<span class="meta">${esc(ing)}</span>` : ''}</p></div>
     <button type="button" class="fav" data-act="fav" aria-pressed="${fav}" aria-label="รายการโปรด ${esc(name)}">${fav ? '★' : '☆'}</button></div>`;
   // ช่องแก้ประเภทสร้างตอนเปิดรายละเอียด (data-fix) เพื่อให้การ์ดหลายร้อยใบเบา
@@ -1393,6 +1395,8 @@ for (const k of ['lm', 'sp']) {
 $('tele').checked = tele;
 $('tele').addEventListener('change', e => { tele = e.target.checked; try { localStorage.setItem('tele', tele ? '1' : '0'); } catch (er) {} hay = items.map(hayOf); render(); renderCart(); });
 fixCount();
+// รูปสินค้า (ลิงก์รูปจากร้านค้าออนไลน์) โหลดแยก ไม่มีไฟล์ก็ไม่แสดงรูป
+let imgs = {};
 // window.DATA / window.CATS มีเฉพาะในไฟล์เดี่ยวที่ฝังข้อมูลไว้ (เปิดจากไฟล์ในโทรศัพท์ได้โดยไม่ต้อง fetch)
 const getJSON = u => fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
 Promise.all([
@@ -1408,13 +1412,14 @@ Promise.all([
   items = items.map(x => x[0]);
   items.forEach((x, i) => { byCode.set(x[0], x); idxOf.set(x[0], i); });
   hay = items.map(hayOf); lowCount(); render(); renderCart();
+  getJSON('img.json').then(m => { imgs = objOf(m); render(false); }).catch(() => {});
 }).catch(e => { $('count').textContent = 'โหลดข้อมูลราคาไม่สำเร็จ (' + e.message + ') ลองโหลดหน้านี้ใหม่'; });
 </script>
 <script>
 // อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222060359';
+  const APP_V = '20261222062434';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
