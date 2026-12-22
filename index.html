@@ -924,10 +924,10 @@ Promise.all([
 }).catch(e => { $('count').textContent = 'โหลดข้อมูลราคาไม่สำเร็จ (' + e.message + ') ลองโหลดหน้านี้ใหม่'; });
 </script>
 <script>
-// อัปเดตตัวเอง: เช็ค version.json ตอนเปิดแอป ตอนกลับเข้าแอป และทุก 15 นาที ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่
+// อัปเดตตัวเองตอนเปิดแอป: เปิดแอปใหม่ หรือกลับเข้าแอปหลังออกไปเกิน 1 นาที (iPhone จะคืนแอปเดิมจากเบื้องหลัง) ถ้ามีเวอร์ชันใหม่ให้โหลดหน้าใหม่ ระหว่างใช้งานไม่เช็ค
 // ถ้ากำลังเปิดหน้าต่าง (ตะกร้า ใบเสร็จ เครื่องคำนวณ) อยู่ จะรอจนปิดก่อน ไม่ให้งานที่ทำค้างหาย (ของในตะกร้าเก็บไว้ในเครื่องอยู่แล้ว)
 (() => {
-  const APP_V = '20261222050500';
+  const APP_V = '20261222051103';
   if (!('serviceWorker' in navigator)) return;
   let reg = null, pending = false, reloading = false;
   const busy = () => [...document.querySelectorAll('.dlg')].some(d => !d.hidden) || /^(INPUT|TEXTAREA)$/.test(document.activeElement && document.activeElement.tagName);
@@ -950,9 +950,8 @@ Promise.all([
     try { reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); } catch (e) {}
     check();
   });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) check(); });
-  addEventListener('online', check);
-  setInterval(check, 15 * 60 * 1000);
+  let away = 0;
+  document.addEventListener('visibilitychange', () => { if (document.hidden) away = Date.now(); else if (away && Date.now() - away > 60000) check(); });
   // ปิดหน้าต่าง/เลิกพิมพ์แล้ว ค่อยรีเฟรชที่ค้างไว้
   document.addEventListener('click', () => { if (pending) setTimeout(() => { if (!busy()) { pending = false; go(); } }, 400); }, true);
   document.addEventListener('focusout', () => { if (pending) setTimeout(() => { if (!busy()) { pending = false; go(); } }, 400); });
